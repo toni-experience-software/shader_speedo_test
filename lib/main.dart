@@ -101,7 +101,7 @@ class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateM
               painter: _GlowAndNeedlePainter(
                 shader: _shader!,
                 angle: _angle,
-                accel: _accel,
+                accel: _accel * 100,
                 parameters: _shaderParams,
               ),
               size: Size.infinite,
@@ -133,17 +133,6 @@ class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateM
           ),
         ],
       ),
-    );
-  }
-        return CustomPaint(
-          painter: _GlowAndNeedlePainter(
-            shader: _shader!,
-            angle: _angle,
-            accel: _accel * 100,
-          ),
-          size: Size.infinite,
-        );
-      }),
     );
   }
 }
@@ -190,9 +179,24 @@ class _GlowAndNeedlePainter extends CustomPainter {
     final w = size.width, h = size.height;
 
     final pivotPx = Offset(w * 0.5, h + h * 0.22);
-    final dir = Offset(math.sin(angle), -math.cos(angle));
-    final len = math.sqrt(dir.dx * dir.dx + dir.dy * dir.dy);
-    final ndir = Offset(dir.dx / len, dir.dy / len);
+    
+    // Your needle direction as before:
+    final dirPix = Offset(math.sin(angle), -math.cos(angle)); // direction only
+    
+    // Build the *same* line you draw: pivot -> tip (unclipped)
+    final tipPx = pivotPx + dirPix * (h * 1.2);
+    
+    // Convert to shader inputs in the *same* space:
+    final pivotUV = Offset(pivotPx.dx / w, pivotPx.dy / h);
+    final tipUV   = Offset(tipPx.dx / w,   tipPx.dy / h);
+    
+    // uDir = normalize(tipUV - pivotUV)  (exact line direction)
+    final d = Offset(tipUV.dx - pivotUV.dx, tipUV.dy - pivotUV.dy);
+    final len = math.sqrt(d.dx * d.dx + d.dy * d.dy);
+    final udir = Offset(d.dx / len, d.dy / len);
+    
+    // Keep the normalized direction for needle drawing
+    final ndir = Offset(dirPix.dx, dirPix.dy);
 
     final side = accel >= 0 ? 1.0 : -1.0;
     final rawIntensity = (accel.abs() * parameters.intensityGain);
@@ -202,11 +206,11 @@ class _GlowAndNeedlePainter extends CustomPainter {
     shader.setFloat(i_uSize + 0, w);
     shader.setFloat(i_uSize + 1, h);
 
-    shader.setFloat(i_uPivot + 0, pivotPx.dx / w);
-    shader.setFloat(i_uPivot + 1, pivotPx.dy / h);
+    shader.setFloat(i_uPivot + 0, pivotUV.dx);
+    shader.setFloat(i_uPivot + 1, pivotUV.dy);
 
-    shader.setFloat(i_uDir + 0, ndir.dx);
-    shader.setFloat(i_uDir + 1, ndir.dy);
+    shader.setFloat(i_uDir + 0, udir.dx);
+    shader.setFloat(i_uDir + 1, udir.dy);
 
     shader.setFloat(i_uSide, side);
     shader.setFloat(i_uIntensity, intensity);

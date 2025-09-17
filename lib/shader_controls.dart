@@ -1,6 +1,55 @@
 import 'package:flutter/material.dart';
 
 class ShaderParameters {
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is ShaderParameters &&
+        other.crossSharp == crossSharp &&
+        other.lineHeight == lineHeight &&
+        other.alongFalloff == alongFalloff &&
+        other.intensityGain == intensityGain &&
+        other.stretch == stretch &&
+        other.woodTiling == woodTiling &&
+        other.brushAngle == brushAngle &&
+        other.grainGamma == grainGamma &&
+        other.slopeGain == slopeGain &&
+        other.reflectance == reflectance &&
+        other.revealGain == revealGain &&
+        other.specGain == specGain &&
+        other.specPower == specPower &&
+        other.colorTint == colorTint &&
+        other.colorPos == colorPos &&
+        other.colorNeg == colorNeg &&
+        other.printGamma == printGamma &&
+        other.paintReflect == paintReflect &&
+        other.paintSpecExp == paintSpecExp &&
+        other.paintLift == paintLift;
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+        crossSharp,
+        lineHeight,
+        alongFalloff,
+        intensityGain,
+        stretch,
+        woodTiling,
+        brushAngle,
+        grainGamma,
+        slopeGain,
+        reflectance,
+        revealGain,
+        specGain,
+        specPower,
+        colorTint,
+        colorPos,
+        colorNeg,
+        printGamma,
+        paintReflect,
+        paintSpecExp,
+        paintLift,
+      ]);
   // Light shape
   double crossSharp = 200.0;
   double lineHeight = 0.10;

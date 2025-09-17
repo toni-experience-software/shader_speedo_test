@@ -42,23 +42,37 @@ float lineLight(vec2 uv, vec2 pivot, vec2 dir, float sideSign,
                 float lineHeight, float crossSharp, float alongFalloff,
                 out vec3 Ldir)
 {
-  vec2 v    = uv - pivot;
-  vec2 perp = vec2(-dir.y, dir.x);
-
-  float across = dot(perp, v);            // signed distance to line
-  float along  = dot(dir,  v);
-
-  float h    = sideSign * (-across);      // >0 on lit side
-  float side = step(0.0, h);              // 0 dark, 1 lit
-
-  float acrossTerm = exp(-crossSharp * h*h) * side; // half-gaussian
-  float alongTerm  = exp(-alongFalloff * abs(along));
-
-  Ldir = normalize(vec3(across, 0.0, lineHeight));   // light -> surface
-  return acrossTerm * alongTerm;
+  // Build an orthonormal basis for the needle line
+  vec2 t = normalize(dir);                 // tangent = along needle
+  vec2 n = vec2(-t.y, t.x);                // normal  = perp to needle
+  
+  vec2 v = uv - pivot;
+  float along  = dot(t, v);
+  float across = dot(n, v);                // signed distance (in uv units)
+  
+  // Lit side only
+  float h    = -sideSign * across;         // >0 on the chosen side
+  float side = step(0.0, h);
+  
+  // Intensity profile
+  float acrossTerm = exp(-crossSharp * h*h) * side;    // half-gaussian
+  float alongTerm  = exp(-alongFalloff * abs(along));  // optional fade
+  float L = acrossTerm * alongTerm;
+  
+  // Light-to-fragment vector from the nearest line point at z = lineHeight
+  // nearest point on line: P_near = pivot + t * along
+  // vector to fragment:    d = uv - P_near = n * across
+  vec2 d2 = n * across;
+  Ldir = normalize(vec3(d2, lineHeight));
+  
+  return L;
 }
 
-half4 main(vec2 fragCoord) {
+// ===== Main =====
+out vec4 fragColor;
+
+void main() {
+  vec2 fragCoord = FlutterFragCoord().xy;
   vec2 uv = fragCoord / uSize; // 0..1
 
   // ----- Grain from uWood (anisotropic mapping + repeat emulation) -----
@@ -105,5 +119,5 @@ half4 main(vec2 fragCoord) {
   col += L * (spec * lightColor) * specMask;
   col += L * (uPaintLift * (1.0 - mask));
 
-  return half4(clamp(col, 0.0, 1.0), 1.0);
+  fragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }

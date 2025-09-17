@@ -8,42 +8,44 @@ uniform vec2  uPivot;        // 2,3
 uniform vec2  uDir;          // 4,5
 uniform float uSide;         // 6
 uniform float uIntensity;    // 7
+uniform vec2  uTip;          // 8,9  needle tip position
 
-uniform float uLineHeight;   // 8
-uniform float uCrossSharp;   // 9
-uniform float uAlongFalloff; // 10
+uniform float uLineHeight;   // 10
+uniform float uCrossSharp;   // 11
+uniform float uAlongFalloff; // 12
 
-uniform float uBrushAngle;   // 11
-uniform float uStretch;      // 12
-uniform float uWoodTiling;   // 13
-uniform float uGrainGamma;   // 14
-uniform float uSlopeGain;    // 15
+uniform float uBrushAngle;   // 13
+uniform float uStretch;      // 14
+uniform float uWoodTiling;   // 15
+uniform float uGrainGamma;   // 16
+uniform float uSlopeGain;    // 17
 
-uniform float uReflectance;  // 16
-uniform float uRevealGain;   // 17
-uniform float uSpecGain;     // 18
-uniform float uSpecPower;    // 19
+uniform float uReflectance;  // 18
+uniform float uRevealGain;   // 19
+uniform float uSpecGain;     // 20
+uniform float uSpecPower;    // 21
 
-uniform vec3  uColorPos;     // 20,21,22
-uniform vec3  uColorNeg;     // 23,24,25
-uniform float uColorTint;    // 26
+uniform vec3  uColorPos;     // 22:24
+uniform vec3  uColorNeg;     // 25:27
+uniform float uColorTint;    // 28
 
-uniform float uPrintGamma;   // 27
-uniform float uPaintReflect; // 28
-uniform float uPaintSpecExp; // 29
-uniform float uPaintLift;    // 30
+uniform float uPrintGamma;   // 29
+uniform float uPaintReflect; // 30
+uniform float uPaintSpecExp; // 31
+uniform float uPaintLift;    // 32
 
 uniform sampler2D uLondon;   // setImageSampler(0)
 uniform sampler2D uWood;     // setImageSampler(1)
 
 float luminance(vec3 c){ return dot(c, vec3(0.299,0.587,0.114)); }
 
-float lineLight(vec2 uv, vec2 pivot, vec2 dir, float sideSign,
+float lineLight(vec2 uv, vec2 pivot, vec2 dir, vec2 tip, float sideSign,
                 float lineHeight, float crossSharp, float alongFalloff,
                 out vec3 Ldir)
 {
   // Build an orthonormal basis for the needle line
-  vec2 t = normalize(dir);                 // tangent = along needle
+  // Note: dir is already normalized from Dart, no need to normalize again
+  vec2 t = dir;                            // tangent = along needle
   vec2 n = vec2(-t.y, t.x);                // normal  = perp to needle
   
   vec2 v = uv - pivot;
@@ -54,14 +56,28 @@ float lineLight(vec2 uv, vec2 pivot, vec2 dir, float sideSign,
   float h    = -sideSign * across;         // >0 on the chosen side
   float side = step(0.0, h);
   
-  // Intensity profile
-  float acrossTerm = exp(-crossSharp * h*h) * side;    // half-gaussian
-  float alongTerm  = exp(-alongFalloff * abs(along));  // optional fade
+  // Cross-needle intensity (thickness)
+  float acrossTerm = exp(-crossSharp * h*h) * side;
+  
+  // Along-needle falloff: fade beyond the actual needle tip
+  // Calculate the actual needle tip position along the line
+  vec2 tipVector = tip - pivot;
+  float actualTipAlong = dot(t, tipVector);
+  
+  float alongTerm = 1.0;
+  if (alongFalloff > 0.0) {
+    // Only fade beyond the actual needle tip
+    if (along > actualTipAlong) {
+      float beyondTip = along - actualTipAlong;
+      float fadeDistance = 0.01; // fade over this distance in UV space (tiny!)
+      alongTerm = smoothstep(fadeDistance, 0.0, beyondTip);
+    }
+    // No falloff before the tip - keep full intensity along the needle
+  }
+  
   float L = acrossTerm * alongTerm;
   
   // Light-to-fragment vector from the nearest line point at z = lineHeight
-  // nearest point on line: P_near = pivot + t * along
-  // vector to fragment:    d = uv - P_near = n * across
   vec2 d2 = n * across;
   Ldir = normalize(vec3(d2, lineHeight));
   
@@ -95,7 +111,7 @@ void main() {
 
   // ----- One-sided line light -----
   vec3 Ldir;
-  float L = lineLight(uv, uPivot, normalize(uDir), uSide,
+  float L = lineLight(uv, uPivot, uDir, uTip, uSide,
                       uLineHeight, uCrossSharp, uAlongFalloff, Ldir);
   L *= clamp(uIntensity, 0.0, 1.0);
 

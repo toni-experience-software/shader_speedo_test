@@ -51,15 +51,15 @@ class ShaderParameters {
         paintLift,
       ]);
   // Light shape
-  double crossSharp = 200.0;
+  double crossSharp = 980.0;
   double lineHeight = 0.10;
-  double alongFalloff = 0.0;
-  double intensityGain = 0.06;
+  double alongFalloff = .001;
+  double intensityGain = 0.6;
 
   // Material / brush grain
-  double stretch = 200.0;
-  double woodTiling = 5.0;
-  double brushAngle = 1.50;
+  double stretch = 1.0;
+  double woodTiling = 1.0;
+  double brushAngle = 0.0;
   double grainGamma = 1.0;
   double slopeGain = 0.45;
 
@@ -136,8 +136,7 @@ class ShaderControlPanel extends StatefulWidget {
 }
 
 class _ShaderControlPanelState extends State<ShaderControlPanel> {
-  bool _isExpanded = false;
-  bool _showMinimal = true;
+  bool _isExpanded = true;
 
   void _notifyChanged() {
     widget.onChanged?.call();
@@ -183,54 +182,79 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
     );
   }
 
-  Widget _buildColorPicker({
+  Widget _buildColorSliders({
     required String label,
     required Color color,
     required ValueChanged<Color> onChanged,
   }) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4.0),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 120,
-            child: Text(
-              label,
-              style: const TextStyle(fontSize: 12, color: Colors.white),
-            ),
-          ),
-          GestureDetector(
-            onTap: () {
-              showDialog(
-                context: context,
-                builder: (context) => AlertDialog(
-                  title: Text('Pick $label'),
-                  content: SingleChildScrollView(
-                    child: ColorPicker(
-                      color: color,
-                      onColorChanged: onChanged,
-                    ),
-                  ),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4.0),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 120,
+                child: Text(
+                  label,
+                  style: const TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold),
                 ),
-              );
-            },
-            child: Container(
-              width: 40,
-              height: 20,
-              decoration: BoxDecoration(
-                color: color,
-                border: Border.all(color: Colors.white),
-                borderRadius: BorderRadius.circular(4),
               ),
-            ),
+              Container(
+                width: 20,
+                height: 15,
+                decoration: BoxDecoration(
+                  color: color,
+                  border: Border.all(color: Colors.white),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 10),
-          Text(
-            'R:${(color.red / 255).toStringAsFixed(2)} G:${(color.green / 255).toStringAsFixed(2)} B:${(color.blue / 255).toStringAsFixed(2)}',
-            style: const TextStyle(fontSize: 10, color: Colors.white70),
-          ),
-        ],
-      ),
+        ),
+        _buildSlider(
+          label: '  R',
+          value: color.red / 255.0,
+          min: 0.0,
+          max: 1.0,
+          onChanged: (value) {
+            onChanged(Color.fromRGBO(
+              (value * 255).round(),
+              color.green,
+              color.blue,
+              1.0,
+            ));
+          },
+        ),
+        _buildSlider(
+          label: '  G',
+          value: color.green / 255.0,
+          min: 0.0,
+          max: 1.0,
+          onChanged: (value) {
+            onChanged(Color.fromRGBO(
+              color.red,
+              (value * 255).round(),
+              color.blue,
+              1.0,
+            ));
+          },
+        ),
+        _buildSlider(
+          label: '  B',
+          value: color.blue / 255.0,
+          min: 0.0,
+          max: 1.0,
+          onChanged: (value) {
+            onChanged(Color.fromRGBO(
+              color.red,
+              color.green,
+              (value * 255).round(),
+              1.0,
+            ));
+          },
+        ),
+      ],
     );
   }
 
@@ -274,122 +298,7 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
     );
   }
 
-  Widget _buildMinimalControls() {
-    return Column(
-      children: [
-        _buildSlider(
-          label: 'Cross Thickness',
-          value: widget.parameters.crossSharp,
-          min: 20,
-          max: 1200,
-          onChanged: (value) {
-            widget.parameters.crossSharp = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Line Height',
-          value: widget.parameters.lineHeight,
-          min: 0.02,
-          max: 0.50,
-          onChanged: (value) {
-            widget.parameters.lineHeight = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Stretch',
-          value: widget.parameters.stretch,
-          min: 1,
-          max: 400,
-          onChanged: (value) {
-            widget.parameters.stretch = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Wood Tiling',
-          value: widget.parameters.woodTiling,
-          min: 1,
-          max: 10,
-          onChanged: (value) {
-            widget.parameters.woodTiling = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Slope Gain',
-          value: widget.parameters.slopeGain,
-          min: 0.0,
-          max: 1.0,
-          onChanged: (value) {
-            widget.parameters.slopeGain = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Steel Reflectance',
-          value: widget.parameters.reflectance,
-          min: 0.02,
-          max: 0.30,
-          onChanged: (value) {
-            widget.parameters.reflectance = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Reveal Gain',
-          value: widget.parameters.revealGain,
-          min: 0.0,
-          max: 8.0,
-          onChanged: (value) {
-            widget.parameters.revealGain = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Specular Power',
-          value: widget.parameters.specPower,
-          min: 10,
-          max: 300,
-          onChanged: (value) {
-            widget.parameters.specPower = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Tint Amount',
-          value: widget.parameters.colorTint,
-          min: 0.0,
-          max: 1.0,
-          onChanged: (value) {
-            widget.parameters.colorTint = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-        _buildSlider(
-          label: 'Print Gamma',
-          value: widget.parameters.printGamma,
-          min: 0.8,
-          max: 2.4,
-          onChanged: (value) {
-            widget.parameters.printGamma = value;
-            _notifyChanged();
-            setState(() {});
-          },
-        ),
-      ],
-    );
-  }
+
 
   Widget _buildFullControls() {
     return Column(
@@ -557,7 +466,7 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
             setState(() {});
           },
         ),
-        _buildColorPicker(
+        _buildColorSliders(
           label: 'Red (accel+)',
           color: widget.parameters.colorPos,
           onChanged: (color) {
@@ -566,7 +475,7 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
             setState(() {});
           },
         ),
-        _buildColorPicker(
+        _buildColorSliders(
           label: 'Blue (accel-)',
           color: widget.parameters.colorNeg,
           onChanged: (color) {
@@ -662,17 +571,7 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
                     style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                   ),
                   const Spacer(),
-                  TextButton(
-                    onPressed: () {
-                      setState(() {
-                        _showMinimal = !_showMinimal;
-                      });
-                    },
-                    child: Text(
-                      _showMinimal ? 'Full' : 'Minimal',
-                      style: const TextStyle(color: Colors.white70, fontSize: 10),
-                    ),
-                  ),
+
                   IconButton(
                     onPressed: () {
                       setState(() {
@@ -704,7 +603,7 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
               Expanded(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(8.0),
-                  child: _showMinimal ? _buildMinimalControls() : _buildFullControls(),
+                  child: _buildFullControls(),
                 ),
               ),
             ],
@@ -715,77 +614,3 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
   }
 }
 
-// Simple color picker widget
-class ColorPicker extends StatelessWidget {
-  final Color color;
-  final ValueChanged<Color> onColorChanged;
-
-  const ColorPicker({
-    super.key,
-    required this.color,
-    required this.onColorChanged,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Row(
-          children: [
-            const Text('R: '),
-            Expanded(
-              child: Slider(
-                value: color.red / 255,
-                onChanged: (value) {
-                  onColorChanged(Color.fromRGBO(
-                    (value * 255).round(),
-                    color.green,
-                    color.blue,
-                    1.0,
-                  ));
-                },
-              ),
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            const Text('G: '),
-            Expanded(
-              child: Slider(
-                value: color.green / 255,
-                onChanged: (value) {
-                  onColorChanged(Color.fromRGBO(
-                    color.red,
-                    (value * 255).round(),
-                    color.blue,
-                    1.0,
-                  ));
-                },
-              ),
-            ),
-          ],
-        ),
-        Row(
-          children: [
-            const Text('B: '),
-            Expanded(
-              child: Slider(
-                value: color.blue / 255,
-                onChanged: (value) {
-                  onColorChanged(Color.fromRGBO(
-                    color.red,
-                    color.green,
-                    (value * 255).round(),
-                    1.0,
-                  ));
-                },
-              ),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}

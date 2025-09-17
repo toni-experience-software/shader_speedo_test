@@ -66,17 +66,29 @@ class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateM
     const dt = 1 / 60.0;
     _t += dt;
 
-    // target motion
-    final target = 0.5 + 0.5 * math.sin(_t * 0.1);
-    final minDeg = -60.0, maxDeg = 60.0;
+    // target motion - triangle wave (10 o'clock -> 2 o'clock -> 10 o'clock)
+    final cycleTime = _t * 0.02; // much slower - ~50 second cycle
+    final cyclePhase = cycleTime % 1.0; // 0 to 1 repeating
+    
+    // Triangle wave: 0->1->0 over one cycle
+    final target = cyclePhase <= 0.5 
+        ? cyclePhase * 2.0          // 0 to 1 (10 o'clock to 2 o'clock)
+        : 2.0 - cyclePhase * 2.0;   // 1 to 0 (2 o'clock to 10 o'clock)
+    
+    // 10 o'clock = -60°, 2 o'clock = +60°, but let's be more precise:
+    // 10 o'clock = -60°, 2 o'clock = +60°
+    final minDeg = -60.0, maxDeg = 60.0; // 10 o'clock to 2 o'clock
     final targetAngle = (minDeg + target * (maxDeg - minDeg)) * math.pi / 180.0;
 
-    // damped follow
-    const k = 8.0;
+    // damped follow with more realistic physics
+    const k = 5.0;          // spring constant (reduced for smoother motion)
+    const damping = 0.8;    // damping factor
+    
+    _vel *= damping;        // apply damping
     _vel += (targetAngle - _angle) * k * dt;
     _angle += _vel * dt;
 
-    // derivatives
+    // calculate acceleration (derivative of velocity)
     _accel = (_vel - _prevVel) / dt;
     _prevVel = _vel;
     _prevAngle = _angle;
@@ -101,7 +113,7 @@ class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateM
               painter: _GlowAndNeedlePainter(
                 shader: _shader!,
                 angle: _angle,
-                accel: _accel * 100,
+                accel: _vel * 100, // pass velocity instead of acceleration
                 parameters: _shaderParams,
               ),
               size: Size.infinite,
@@ -149,57 +161,67 @@ class _GlowAndNeedlePainter extends CustomPainter {
   final ShaderParameters parameters;
 
   // indices must match shader declarations
-  static const i_uSize = 0;
-  static const i_uPivot = 2;
-  static const i_uDir = 4;
-  static const i_uSide = 6;
-  static const i_uIntensity = 7;
-  static const i_uLineHeight = 8;
-  static const i_uCrossSharp = 9;
-  static const i_uAlongFalloff = 10;
-  static const i_uBrushAngle = 11;
-  static const i_uStretch = 12;
-  static const i_uWoodTiling = 13;
-  static const i_uGrainGamma = 14;
-  static const i_uSlopeGain = 15;
-  static const i_uReflectance = 16;
-  static const i_uRevealGain = 17;
-  static const i_uSpecGain = 18;
-  static const i_uSpecPower = 19;
-  static const i_uColorPos = 20; // 20..22
-  static const i_uColorNeg = 23; // 23..25
-  static const i_uColorTint = 26;
-  static const i_uPrintGamma = 27;
-  static const i_uPaintReflect = 28;
-  static const i_uPaintSpecExp = 29;
-  static const i_uPaintLift = 30;
+  static const i_uSize = 0;          // 0,1
+  static const i_uPivot = 2;         // 2,3
+  static const i_uDir = 4;           // 4,5
+  static const i_uSide = 6;          // 6
+  static const i_uIntensity = 7;     // 7
+  static const i_uTip = 8;           // 8,9
+  static const i_uLineHeight = 10;   // 10
+  static const i_uCrossSharp = 11;   // 11
+  static const i_uAlongFalloff = 12; // 12
+  static const i_uBrushAngle = 13;   // 13
+  static const i_uStretch = 14;      // 14
+  static const i_uWoodTiling = 15;   // 15
+  static const i_uGrainGamma = 16;   // 16
+  static const i_uSlopeGain = 17;    // 17
+  static const i_uReflectance = 18;  // 18
+  static const i_uRevealGain = 19;   // 19
+  static const i_uSpecGain = 20;     // 20
+  static const i_uSpecPower = 21;    // 21
+  static const i_uColorPos = 22;     // 22,23,24
+  static const i_uColorNeg = 25;     // 25,26,27
+  static const i_uColorTint = 28;    // 28
+  static const i_uPrintGamma = 29;   // 29
+  static const i_uPaintReflect = 30; // 30
+  static const i_uPaintSpecExp = 31; // 31
+  static const i_uPaintLift = 32;    // 32
 
   @override
   void paint(Canvas canvas, Size size) {
     final w = size.width, h = size.height;
 
     final pivotPx = Offset(w * 0.5, h + h * 0.22);
+    final ndir = Offset(math.sin(angle), -math.cos(angle));
     
-    // Your needle direction as before:
-    final dirPix = Offset(math.sin(angle), -math.cos(angle)); // direction only
+    // Calculate where the needle line intersects the visible screen area
+    // The needle is clipped to the lower half: y >= h * 0.5
+    final clipY = h * 0.5;  // top of the visible needle area
     
-    // Build the *same* line you draw: pivot -> tip (unclipped)
-    final tipPx = pivotPx + dirPix * (h * 1.2);
+    // Find intersection of needle line with the clip boundary
+    // Line equation: y = pivotPx.dy + t * ndir.dy, x = pivotPx.dx + t * ndir.dx
+    // At intersection: clipY = pivotPx.dy + t * ndir.dy
+    // Solve for t: t = (clipY - pivotPx.dy) / ndir.dy
+    final t = (clipY - pivotPx.dy) / ndir.dy;
+    final clippedTipPx = Offset(
+      pivotPx.dx + t * ndir.dx,
+      clipY,  // exactly at the clip boundary
+    );
     
-    // Convert to shader inputs in the *same* space:
+    // Convert to UV coordinates for shader
     final pivotUV = Offset(pivotPx.dx / w, pivotPx.dy / h);
-    final tipUV   = Offset(tipPx.dx / w,   tipPx.dy / h);
+    final clippedTipUV = Offset(clippedTipPx.dx / w, clippedTipPx.dy / h);
     
-    // uDir = normalize(tipUV - pivotUV)  (exact line direction)
-    final d = Offset(tipUV.dx - pivotUV.dx, tipUV.dy - pivotUV.dy);
-    final len = math.sqrt(d.dx * d.dx + d.dy * d.dy);
-    final udir = Offset(d.dx / len, d.dy / len);
-    
-    // Keep the normalized direction for needle drawing
-    final ndir = Offset(dirPix.dx, dirPix.dy);
+    // Calculate the direction vector in UV space to ensure perfect alignment
+    final uvDir = Offset(clippedTipUV.dx - pivotUV.dx, clippedTipUV.dy - pivotUV.dy);
+    final uvDirLen = math.sqrt(uvDir.dx * uvDir.dx + uvDir.dy * uvDir.dy);
+    final normalizedUVDir = Offset(uvDir.dx / uvDirLen, uvDir.dy / uvDirLen);
 
-    final side = accel >= 0 ? 1.0 : -1.0;
-    final rawIntensity = (accel.abs() * parameters.intensityGain);
+    // Use velocity for clearer lighting:
+    // Positive velocity = clockwise = red on left side = negative side
+    // Negative velocity = counter-clockwise = blue on right side = positive side
+    final side = accel >= 0 ? 1.0 : -1.0; // accel parameter is now velocity (flipped)
+    final rawIntensity = (accel.abs() * parameters.intensityGain * 100000); // keep your multiplier
     final intensity = rawIntensity > 0 ? rawIntensity.clamp(0.0, 1.0) : 0.25;
 
     // Floats
@@ -209,8 +231,11 @@ class _GlowAndNeedlePainter extends CustomPainter {
     shader.setFloat(i_uPivot + 0, pivotUV.dx);
     shader.setFloat(i_uPivot + 1, pivotUV.dy);
 
-    shader.setFloat(i_uDir + 0, udir.dx);
-    shader.setFloat(i_uDir + 1, udir.dy);
+    shader.setFloat(i_uDir + 0, normalizedUVDir.dx);
+    shader.setFloat(i_uDir + 1, normalizedUVDir.dy);
+
+    shader.setFloat(i_uTip + 0, clippedTipUV.dx);
+    shader.setFloat(i_uTip + 1, clippedTipUV.dy);
 
     shader.setFloat(i_uSide, side);
     shader.setFloat(i_uIntensity, intensity);
@@ -252,8 +277,8 @@ class _GlowAndNeedlePainter extends CustomPainter {
 
     canvas.drawRect(Offset.zero & size, Paint()..shader = shader);
 
-    // clip the needle to the LOWER half
-    final tip = pivotPx + ndir * (h * 1.2);
+    // Use the same clipped tip position as sent to shader
+    final tip = clippedTipPx;
     final needlePaint = Paint()
       ..color = Colors.white
       ..strokeWidth = 2

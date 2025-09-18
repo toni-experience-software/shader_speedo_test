@@ -29,9 +29,6 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
   double _t = 0.0;
   double _angle = 0.0;      // radians
   double _vel = 0.0;
-  double _prevAngle = 0.0;
-  double _prevVel = 0.0;
-  double _accel = 0.0;
 
 
 
@@ -90,9 +87,6 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
     _angle += _vel * dt;
 
     // calculate acceleration (derivative of velocity)
-    _accel = (_vel - _prevVel) / dt;
-    _prevVel = _vel;
-    _prevAngle = _angle;
 
     if (mounted) setState(() {});
   }
@@ -116,7 +110,7 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
               painter: _GlowAndNeedlePainter(
                 shader: _shader!,
                 angle: _angle,
-                accel: _vel * 100, // pass velocity instead of acceleration
+                accel: _vel , // pass velocity instead of acceleration
                 parameters: shaderParams,
               ),
               size: Size.infinite,
@@ -204,7 +198,7 @@ class _GlowAndNeedlePainter extends CustomPainter {
     // Positive velocity = clockwise = red on left side = negative side
     // Negative velocity = counter-clockwise = blue on right side = positive side
     final side = accel >= 0 ? 1.0 : -1.0; // accel parameter is now velocity (flipped)
-    final rawIntensity = (accel.abs() * parameters.intensityGain * 100000); // keep your multiplier
+    final rawIntensity = (accel.abs() * parameters.intensityGain * 100); 
     final intensity = rawIntensity > 0 ? rawIntensity.clamp(0.0, 1.0) : 0.25;
 
     // Floats

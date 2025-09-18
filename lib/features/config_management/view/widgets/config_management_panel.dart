@@ -46,6 +46,22 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
                   ),
                 ),
               ),
+              IconButton(
+                onPressed: () {
+                  ref.read(configListProvider.notifier).copyConfigToClipboard(index);
+                  _showCopyFeedback(context);
+                },
+                icon: const Icon(
+                  Icons.copy,
+                  size: 16,
+                  color: Colors.white54,
+                ),
+                padding: EdgeInsets.zero,
+                constraints: const BoxConstraints(
+                  minWidth: 24,
+                  minHeight: 24,
+                ),
+              ),
             ],
           ),
         ),
@@ -120,6 +136,21 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
             child: const Text('Delete', style: TextStyle(color: Colors.red)),
           ),
         ],
+      ),
+    );
+  }
+
+  void _showCopyFeedback(BuildContext context) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: const Text(
+          'Config JSON copied to clipboard',
+          style: TextStyle(color: Colors.white),
+        ),
+        backgroundColor: Colors.black87,
+        duration: const Duration(seconds: 2),
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.all(16),
       ),
     );
   }

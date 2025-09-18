@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shader_speedo_test/features/config_management/data/config_local_datasource.dart';
 import 'package:shader_speedo_test/features/config_management/domain/models/config_item.dart';
@@ -53,5 +55,13 @@ class ConfigListNotifier extends Notifier<List<ConfigItem>> {
   Future<void> updateConfigName(int index, String newName) async {
     await _datasource.updateConfigName(index, newName);
     await _loadConfigs();
+  }
+  
+  Future<void> copyConfigToClipboard(int index) async {
+    final shaderParams = await _datasource.getShaderParameters();
+    if (index >= 0 && index < shaderParams.length) {
+      final configJson = jsonEncode(shaderParams[index].toJson());
+      await Clipboard.setData(ClipboardData(text: configJson));
+    }
   }
 }

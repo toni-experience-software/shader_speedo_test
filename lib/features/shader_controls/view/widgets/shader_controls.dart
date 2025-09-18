@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shader_speedo_test/features/shader_controls/domain/providers/shader_control_notifier.dart';
+import 'package:shader_speedo_test/features/shader_controls/view/widgets/background_selector.dart';
 
 class ShaderControlPanel extends ConsumerStatefulWidget {
   const ShaderControlPanel({super.key});
@@ -132,6 +133,8 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
       ],
     );
   }
+
+
 
   Widget _buildFullControls() {
     final parameters = ref.watch(shaderControlParameterProvider);
@@ -463,6 +466,8 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
                 );
           },
         ),
+        // Background selector
+        const BackgroundSelector(),
       ],
     );
   }

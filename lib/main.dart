@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shader_speedo_test/features/shader_controls/domain/models/shader_parameters.dart';
+import 'package:shader_speedo_test/features/shader_controls/domain/models/background_theme.dart';
 import 'package:shader_speedo_test/features/shader_controls/domain/providers/shader_control_notifier.dart';
+import 'package:shader_speedo_test/features/shader_controls/domain/providers/background_selection_notifier.dart';
 import 'package:shader_speedo_test/features/shader_controls/view/widgets/shader_controls.dart';
 import 'package:shader_speedo_test/features/config_management/view/widgets/config_management_panel.dart';
 
@@ -23,7 +25,8 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
 
   ui.FragmentProgram? _program;
   ui.FragmentShader? _shader;
-  ui.Image? _london, _wood;
+  ui.Image? _wood;
+  Map<BackgroundTheme, ui.Image> _backgroundImages = {};
 
   // simple motion
   double _t = 0.0;
@@ -50,11 +53,14 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
       return frame.image;
     }
 
-    _london = await loadImage('assets/background.png');
-    _wood   = await loadImage('assets/steel.png');
+    // Load all background images
+    for (final theme in BackgroundTheme.values) {
+      _backgroundImages[theme] = await loadImage(theme.assetPath);
+    }
+    _wood = await loadImage('assets/steel.png');
 
     // Samplers: indices start at 0 and don't affect setFloat indices.
-    _shader!.setImageSampler(0, _london!); // uLondon
+    // Background will be set dynamically in build method
     _shader!.setImageSampler(1, _wood!);   // uWood
 
     if (mounted) setState(() {});
@@ -97,20 +103,25 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final shaderParams = ref.watch(shaderControlParameterProvider);
+    final selectedBackground = ref.watch(backgroundSelectionProvider);
     
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
         children: [
           LayoutBuilder(builder: (context, c) {
-            if (_shader == null || _london == null || _wood == null) {
+            if (_shader == null || _backgroundImages.isEmpty || _wood == null) {
               return const Center(child: CircularProgressIndicator());
             }
+            
+            // Set the selected background image to shader sampler 0
+            _shader!.setImageSampler(0, _backgroundImages[selectedBackground]!);
+            
             return CustomPaint(
               painter: _GlowAndNeedlePainter(
                 shader: _shader!,
                 angle: _angle,
-                accel: _vel , // pass velocity instead of acceleration
+                accel: _vel,
                 parameters: shaderParams,
               ),
               size: Size.infinite,

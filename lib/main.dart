@@ -1,3 +1,5 @@
+// ignore_for_file: constant_identifier_names
+
 import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -20,15 +22,20 @@ void main() => runApp(
         useMaterial3: true,
         colorScheme: const ColorScheme.dark(
           // Professional dark theme
-          surface: Color(0xFF2d2d2d),              // Panel backgrounds
+          surface: Color(0xFF2d2d2d), // Panel backgrounds
           surfaceContainerHigh: Color(0xFF3d3d3d), // Header sections
-          onSurface: Color(0xFFf5f5f5),           // Primary text
-          onSurfaceVariant: Color(0xFFb0b0b0),    // Secondary text
-          outline: Color(0xFF404040),             // Borders
-          primary: Color(0xFF4a90e2),             // Accent color
-          primaryContainer: Color(0xFF1a3a5a),    // Selection backgrounds
-          errorContainer: Color(0xFF5d2f2f),      // Error/delete buttons
-          error: Color(0xFFd32f2f),               // Error text
+          onSurface: Color(0xFFf5f5f5), // Primary text
+          onSurfaceVariant: Color(0xFFb0b0b0), // Secondary text
+          outline: Color(0xFF404040), // Borders
+          primary: ui.Color.fromARGB(255, 157, 168, 180), // Accent color
+          primaryContainer: ui.Color.fromARGB(
+            255,
+            61,
+            70,
+            79,
+          ), // Selection backgrounds
+          errorContainer: Color(0xFF5d2f2f), // Error/delete buttons
+          error: Color(0xFFd32f2f), // Error text
         ),
         scaffoldBackgroundColor: const Color(0xFF1a1a1a), // Main background
       ),
@@ -50,7 +57,7 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo>
   ui.FragmentProgram? _program;
   ui.FragmentShader? _shader;
   ui.Image? _wood;
-  Map<BackgroundTheme, ui.Image> _backgroundImages = {};
+  final Map<BackgroundTheme, ui.Image> _backgroundImages = {};
 
   // simple motion
   double _t = 0.0;
@@ -300,13 +307,13 @@ class _GlowAndNeedlePainter extends CustomPainter {
     shader.setFloat(i_uSpecPower, parameters.specPower);
 
     // Color parameters
-    shader.setFloat(i_uColorPos + 0, parameters.colorPos.red / 255.0);
-    shader.setFloat(i_uColorPos + 1, parameters.colorPos.green / 255.0);
-    shader.setFloat(i_uColorPos + 2, parameters.colorPos.blue / 255.0);
+    shader.setFloat(i_uColorPos + 0, parameters.colorPos.r);
+    shader.setFloat(i_uColorPos + 1, parameters.colorPos.g);
+    shader.setFloat(i_uColorPos + 2, parameters.colorPos.b);
 
-    shader.setFloat(i_uColorNeg + 0, parameters.colorNeg.red / 255.0);
-    shader.setFloat(i_uColorNeg + 1, parameters.colorNeg.green / 255.0);
-    shader.setFloat(i_uColorNeg + 2, parameters.colorNeg.blue / 255.0);
+    shader.setFloat(i_uColorNeg + 0, parameters.colorNeg.r);
+    shader.setFloat(i_uColorNeg + 1, parameters.colorNeg.g);
+    shader.setFloat(i_uColorNeg + 2, parameters.colorNeg.b);
 
     shader.setFloat(i_uColorTint, parameters.colorTint);
 

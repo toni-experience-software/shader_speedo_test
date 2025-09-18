@@ -30,7 +30,7 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
             width: 120,
             child: Text(
               label,
-              style: const TextStyle(fontSize: 12, color: Colors.white),
+              style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurface),
             ),
           ),
           Expanded(
@@ -46,7 +46,7 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
             width: 60,
             child: Text(
               value.toStringAsFixed(2),
-              style: const TextStyle(fontSize: 10, color: Colors.white70),
+              style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
           ),
         ],
@@ -69,9 +69,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
                 width: 120,
                 child: Text(
                   label,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
-                    color: Colors.white,
+                    color: Theme.of(context).colorScheme.onSurface,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -81,7 +81,7 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
                 height: 15,
                 decoration: BoxDecoration(
                   color: color,
-                  border: Border.all(color: Colors.white),
+                  border: Border.all(color: Theme.of(context).colorScheme.onSurface),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -142,9 +142,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
 
     return Column(
       children: [
-        const Text(
+         Text(
           'Light Shape',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.bold),
         ),
         _buildSlider(
           label: 'Cross Thickness',
@@ -207,9 +207,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           },
         ),
         const SizedBox(height: 16),
-        const Text(
+         Text(
           'Material / Brush Grain',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.bold),
         ),
         _buildSlider(
           label: 'Stretch',
@@ -287,9 +287,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           },
         ),
         const SizedBox(height: 16),
-        const Text(
+         Text(
           'Overall Reflectance & Pop',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.bold),
         ),
         _buildSlider(
           label: 'Steel Reflectance',
@@ -322,9 +322,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           },
         ),
         const SizedBox(height: 16),
-        const Text(
+         Text(
           'Specular',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.bold),
         ),
         _buildSlider(
           label: 'Specular Gain',
@@ -357,9 +357,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           },
         ),
         const SizedBox(height: 16),
-        const Text(
+         Text(
           'Color Controls',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.bold),
         ),
         _buildSlider(
           label: 'Tint Amount',
@@ -403,9 +403,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           },
         ),
         const SizedBox(height: 16),
-        const Text(
+         Text(
           'Paint / Print (London Mask)',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.bold),
         ),
         _buildSlider(
           label: 'Print Gamma',
@@ -486,9 +486,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           maxHeight: MediaQuery.of(context).size.height - 100,
         ),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.8),
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.white30),
+          border: Border.all(color: Theme.of(context).colorScheme.outline),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -496,8 +496,8 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
             // Header
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: const BoxDecoration(
-                color: Colors.black54,
+              decoration:  BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(8),
                   topRight: Radius.circular(8),
@@ -505,10 +505,10 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
               ),
               child: Row(
                 children: [
-                  const Text(
+                   Text(
                     'Shader Controls',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onSurface,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -522,7 +522,7 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
                     },
                     icon: Icon(
                       _isExpanded ? Icons.expand_less : Icons.expand_more,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ],

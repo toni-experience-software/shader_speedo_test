@@ -12,7 +12,30 @@ import 'package:shader_speedo_test/features/shader_controls/domain/providers/bac
 import 'package:shader_speedo_test/features/shader_controls/view/widgets/shader_controls.dart';
 import 'package:shader_speedo_test/features/config_management/view/widgets/config_management_panel.dart';
 
-void main() => runApp(ProviderScope(child: const MaterialApp(debugShowCheckedModeBanner: false, home: SpeedoDemo())));
+void main() => runApp(
+  ProviderScope(
+    child: MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: const ColorScheme.dark(
+          // Professional dark theme
+          surface: Color(0xFF2d2d2d),              // Panel backgrounds
+          surfaceContainerHigh: Color(0xFF3d3d3d), // Header sections
+          onSurface: Color(0xFFf5f5f5),           // Primary text
+          onSurfaceVariant: Color(0xFFb0b0b0),    // Secondary text
+          outline: Color(0xFF404040),             // Borders
+          primary: Color(0xFF4a90e2),             // Accent color
+          primaryContainer: Color(0xFF1a3a5a),    // Selection backgrounds
+          errorContainer: Color(0xFF5d2f2f),      // Error/delete buttons
+          error: Color(0xFFd32f2f),               // Error text
+        ),
+        scaffoldBackgroundColor: const Color(0xFF1a1a1a), // Main background
+      ),
+      home: const SpeedoDemo(),
+    ),
+  ),
+);
 
 class SpeedoDemo extends ConsumerStatefulWidget {
   const SpeedoDemo({super.key});
@@ -20,7 +43,8 @@ class SpeedoDemo extends ConsumerStatefulWidget {
   ConsumerState<SpeedoDemo> createState() => _SpeedoDemoState();
 }
 
-class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProviderStateMixin {
+class _SpeedoDemoState extends ConsumerState<SpeedoDemo>
+    with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
 
   ui.FragmentProgram? _program;
@@ -30,10 +54,8 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
 
   // simple motion
   double _t = 0.0;
-  double _angle = 0.0;      // radians
+  double _angle = 0.0; // radians
   double _vel = 0.0;
-
-
 
   @override
   void initState() {
@@ -43,7 +65,9 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
   }
 
   Future<void> _load() async {
-    _program = await ui.FragmentProgram.fromAsset('assets/shaders/speedo_line_light.frag');
+    _program = await ui.FragmentProgram.fromAsset(
+      'assets/shaders/speedo_line_light.frag',
+    );
     _shader = _program!.fragmentShader();
 
     Future<ui.Image> loadImage(String path) async {
@@ -61,7 +85,7 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
 
     // Samplers: indices start at 0 and don't affect setFloat indices.
     // Background will be set dynamically in build method
-    _shader!.setImageSampler(1, _wood!);   // uWood
+    _shader!.setImageSampler(1, _wood!); // uWood
 
     if (mounted) setState(() {});
   }
@@ -72,7 +96,7 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
 
     // Get animation speed from current shader parameters
     final shaderParams = ref.read(shaderControlParameterProvider);
-    
+
     // New animation sequence: 10 → 12 → 2 → 10 o'clock with configurable speed
     final cycleTime = _t * (shaderParams.animationSpeed * 0.02);
     final cyclePhase = cycleTime % 1.0; // 0 to 1 repeating
@@ -99,10 +123,10 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
     final targetAngle = (-60.0 + target * 120.0) * math.pi / 180.0;
 
     // damped follow with more realistic physics
-    const k = 5.0;          // spring constant (reduced for smoother motion)
-    const damping = 0.8;    // damping factor
-    
-    _vel *= damping;        // apply damping
+    const k = 5.0; // spring constant (reduced for smoother motion)
+    const damping = 0.8; // damping factor
+
+    _vel *= damping; // apply damping
     _vel += (targetAngle - _angle) * k * dt;
     _angle += _vel * dt;
 
@@ -112,35 +136,44 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
   }
 
   @override
-  void dispose() { _ticker.dispose(); super.dispose(); }
+  void dispose() {
+    _ticker.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final shaderParams = ref.watch(shaderControlParameterProvider);
     final selectedBackground = ref.watch(backgroundSelectionProvider);
-    
+
     return Scaffold(
-      backgroundColor: Colors.black,
       body: Stack(
         children: [
-          LayoutBuilder(builder: (context, c) {
-            if (_shader == null || _backgroundImages.isEmpty || _wood == null) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            
-            // Set the selected background image to shader sampler 0
-            _shader!.setImageSampler(0, _backgroundImages[selectedBackground]!);
-            
-            return CustomPaint(
-              painter: _GlowAndNeedlePainter(
-                shader: _shader!,
-                angle: _angle,
-                accel: _vel,
-                parameters: shaderParams,
-              ),
-              size: Size.infinite,
-            );
-          }),
+          LayoutBuilder(
+            builder: (context, c) {
+              if (_shader == null ||
+                  _backgroundImages.isEmpty ||
+                  _wood == null) {
+                return const Center(child: CircularProgressIndicator());
+              }
+
+              // Set the selected background image to shader sampler 0
+              _shader!.setImageSampler(
+                0,
+                _backgroundImages[selectedBackground]!,
+              );
+
+              return CustomPaint(
+                painter: _GlowAndNeedlePainter(
+                  shader: _shader!,
+                  angle: _angle,
+                  accel: _vel,
+                  parameters: shaderParams,
+                ),
+                size: Size.infinite,
+              );
+            },
+          ),
           // Config management panel
           const ConfigManagementPanel(),
           // Shader controls panel
@@ -150,6 +183,7 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
     );
   }
 }
+
 class _GlowAndNeedlePainter extends CustomPainter {
   _GlowAndNeedlePainter({
     required this.shader,
@@ -158,36 +192,36 @@ class _GlowAndNeedlePainter extends CustomPainter {
     required this.parameters,
   });
   final ui.FragmentShader shader;
-  final double angle;  // radians
-  final double accel;  // signed
+  final double angle; // radians
+  final double accel; // signed
   final ShaderParameters parameters;
 
   // indices must match shader declarations
-  static const i_uSize = 0;          // 0,1
-  static const i_uPivot = 2;         // 2,3
-  static const i_uDir = 4;           // 4,5
-  static const i_uSide = 6;          // 6
-  static const i_uIntensity = 7;     // 7
-  static const i_uTip = 8;           // 8,9
-  static const i_uLineHeight = 10;   // 10
-  static const i_uCrossSharp = 11;   // 11
+  static const i_uSize = 0; // 0,1
+  static const i_uPivot = 2; // 2,3
+  static const i_uDir = 4; // 4,5
+  static const i_uSide = 6; // 6
+  static const i_uIntensity = 7; // 7
+  static const i_uTip = 8; // 8,9
+  static const i_uLineHeight = 10; // 10
+  static const i_uCrossSharp = 11; // 11
   static const i_uAlongFalloff = 12; // 12
-  static const i_uBrushAngle = 13;   // 13
-  static const i_uStretch = 14;      // 14
-  static const i_uWoodTiling = 15;   // 15
-  static const i_uGrainGamma = 16;   // 16
-  static const i_uSlopeGain = 17;    // 17
-  static const i_uReflectance = 18;  // 18
-  static const i_uRevealGain = 19;   // 19
-  static const i_uSpecGain = 20;     // 20
-  static const i_uSpecPower = 21;    // 21
-  static const i_uColorPos = 22;     // 22,23,24
-  static const i_uColorNeg = 25;     // 25,26,27
-  static const i_uColorTint = 28;    // 28
-  static const i_uPrintGamma = 29;   // 29
+  static const i_uBrushAngle = 13; // 13
+  static const i_uStretch = 14; // 14
+  static const i_uWoodTiling = 15; // 15
+  static const i_uGrainGamma = 16; // 16
+  static const i_uSlopeGain = 17; // 17
+  static const i_uReflectance = 18; // 18
+  static const i_uRevealGain = 19; // 19
+  static const i_uSpecGain = 20; // 20
+  static const i_uSpecPower = 21; // 21
+  static const i_uColorPos = 22; // 22,23,24
+  static const i_uColorNeg = 25; // 25,26,27
+  static const i_uColorTint = 28; // 28
+  static const i_uPrintGamma = 29; // 29
   static const i_uPaintReflect = 30; // 30
   static const i_uPaintSpecExp = 31; // 31
-  static const i_uPaintLift = 32;    // 32
+  static const i_uPaintLift = 32; // 32
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -195,11 +229,11 @@ class _GlowAndNeedlePainter extends CustomPainter {
 
     final pivotPx = Offset(w * 0.5, h + h * 0.22);
     final ndir = Offset(math.sin(angle), -math.cos(angle));
-    
+
     // Calculate where the needle line intersects the visible screen area
     // The needle is clipped to the lower half: y >= h * 0.5
-    final clipY = h * 0.5;  // top of the visible needle area
-    
+    final clipY = h * 0.5; // top of the visible needle area
+
     // Find intersection of needle line with the clip boundary
     // Line equation: y = pivotPx.dy + t * ndir.dy, x = pivotPx.dx + t * ndir.dx
     // At intersection: clipY = pivotPx.dy + t * ndir.dy
@@ -207,23 +241,28 @@ class _GlowAndNeedlePainter extends CustomPainter {
     final t = (clipY - pivotPx.dy) / ndir.dy;
     final clippedTipPx = Offset(
       pivotPx.dx + t * ndir.dx,
-      clipY,  // exactly at the clip boundary
+      clipY, // exactly at the clip boundary
     );
-    
+
     // Convert to UV coordinates for shader
     final pivotUV = Offset(pivotPx.dx / w, pivotPx.dy / h);
     final clippedTipUV = Offset(clippedTipPx.dx / w, clippedTipPx.dy / h);
-    
+
     // Calculate the direction vector in UV space to ensure perfect alignment
-    final uvDir = Offset(clippedTipUV.dx - pivotUV.dx, clippedTipUV.dy - pivotUV.dy);
+    final uvDir = Offset(
+      clippedTipUV.dx - pivotUV.dx,
+      clippedTipUV.dy - pivotUV.dy,
+    );
     final uvDirLen = math.sqrt(uvDir.dx * uvDir.dx + uvDir.dy * uvDir.dy);
     final normalizedUVDir = Offset(uvDir.dx / uvDirLen, uvDir.dy / uvDirLen);
 
     // Use velocity for clearer lighting:
     // Positive velocity = clockwise = red on left side = negative side
     // Negative velocity = counter-clockwise = blue on right side = positive side
-    final side = accel >= 0 ? 1.0 : -1.0; // accel parameter is now velocity (flipped)
-    final rawIntensity = (accel.abs() * parameters.intensityGain * 100); 
+    final side = accel >= 0
+        ? 1.0
+        : -1.0; // accel parameter is now velocity (flipped)
+    final rawIntensity = (accel.abs() * parameters.intensityGain * 100);
     final intensity = rawIntensity > 0 ? rawIntensity.clamp(0.0, 1.0) : 0.25;
 
     // Floats

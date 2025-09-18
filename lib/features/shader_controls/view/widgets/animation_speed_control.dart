@@ -12,17 +12,17 @@ class AnimationSpeedControl extends ConsumerWidget {
     return Column(
       children: [
         const SizedBox(height: 16),
-        const Text('Animation', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        Text('Animation', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 4.0),
           child: Row(
             children: [
-              const SizedBox(
+               SizedBox(
                 width: 120,
                 child: Text(
                   'Speed',
-                  style: TextStyle(fontSize: 12, color: Colors.white),
+                  style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurface),
                 ),
               ),
               Expanded(
@@ -44,7 +44,7 @@ class AnimationSpeedControl extends ConsumerWidget {
                 width: 60,
                 child: Text(
                   '${parameters.animationSpeed.toStringAsFixed(1)}x',
-                  style: const TextStyle(fontSize: 10, color: Colors.white70),
+                  style: TextStyle(fontSize: 10, color: Theme.of(context).colorScheme.onSurfaceVariant),
                 ),
               ),
             ],

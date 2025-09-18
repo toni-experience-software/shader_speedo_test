@@ -1,5 +1,8 @@
 import 'dart:convert';
+
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'package:shader_speedo_test/features/config_management/domain/models/config_item.dart';
 import 'package:shader_speedo_test/features/shader_controls/domain/models/shader_parameters.dart';
 
@@ -12,10 +15,80 @@ class ConfigLocalDatasource {
     final configsJson = prefs.getStringList(_configsKey) ?? [];
     
     if (configsJson.isEmpty) {
-      final defaultConfig = const ShaderParameters();
-      await _saveShaderParameters([defaultConfig]);
+      final defaultConfigs = [
+        const ShaderParameters(
+          crossSharp: 144.79456018518513,
+          lineHeight: 0.20288194444444363,
+          alongFalloff: 0.001,
+          intensityGain: 0.05082031250000007,
+          stretch: 1.0,
+          woodTiling: 1.0,
+          brushAngle: 0.0,
+          grainGamma: 0.6,
+          slopeGain: 0.0,
+          reflectance: 0.0808449074074073,
+          revealGain: 8.0,
+          specGain: 1.2994791666666656,
+          specPower: 68.42375578703704,
+          colorTint: 1.0,
+          colorPos: Color(4294914829),
+          colorNeg: Color(4282420479),
+          printGamma: 1.4,
+          paintReflect: 0.0,
+          paintSpecExp: 2.2,
+          paintLift: 0.0,
+          animationSpeed: 3.7000000000000006,
+        ),
+        const ShaderParameters(
+          crossSharp: 1200.0,
+          lineHeight: 0.02,
+          alongFalloff: 2.524305555555557,
+          intensityGain: 0.07769024884259262,
+          stretch: 1.0,
+          woodTiling: 1.0,
+          brushAngle: 3.14159,
+          grainGamma: 1.3455729166666663,
+          slopeGain: 0.3809317129629625,
+          reflectance: 0.1288888888888889,
+          revealGain: 7.092592592592589,
+          specGain: 3.0,
+          specPower: 300.0,
+          colorTint: 1.0,
+          colorPos: Color(4294904576),
+          colorNeg: Color(4282420479),
+          printGamma: 0.8,
+          paintReflect: 0.4,
+          paintSpecExp: 3.0499131944444446,
+          paintLift: 0.0,
+          animationSpeed: 3.9000000000000004,
+        ),
+        const ShaderParameters(
+          crossSharp: 772.2670717592594,
+          lineHeight: 0.5,
+          alongFalloff: 1.5056423611111107,
+          intensityGain: 0.048057725694444386,
+          stretch: 1.0,
+          woodTiling: 2.7792968750000004,
+          brushAngle: 1.5771581741898146,
+          grainGamma: 0.6,
+          slopeGain: 0.005135995370369701,
+          reflectance: 0.3,
+          revealGain: 1.232638888888889,
+          specGain: 2.4863281250000004,
+          specPower: 200.10271990740756,
+          colorTint: 1.0,
+          colorPos: Color(4294914829),
+          colorNeg: Color(4282420479),
+          printGamma: 1.2284722222222213,
+          paintReflect: 0.1254050925925924,
+          paintSpecExp: 2.6634114583333317,
+          paintLift: 0.0,
+          animationSpeed: 5.0,
+        ),
+      ];
+      await _saveShaderParameters(defaultConfigs);
       await _ensureMetadataExists();
-      return [defaultConfig];
+      return defaultConfigs;
     }
     
     return configsJson

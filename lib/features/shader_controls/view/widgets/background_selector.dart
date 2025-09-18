@@ -13,7 +13,7 @@ class BackgroundSelector extends ConsumerWidget {
     return Column(
       children: [
         const SizedBox(height: 16),
-        const Text('Background', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        Text('Background', style: TextStyle(color: Theme.of(context).colorScheme.onSurface, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         SizedBox(
           height: 60,
@@ -33,10 +33,10 @@ class BackgroundSelector extends ConsumerWidget {
                   child: Container(
                     width: 80,
                     decoration: BoxDecoration(
-                      color: isSelected ? Colors.white.withOpacity(0.2) : Colors.white.withOpacity(0.1),
+                      color: isSelected ? Theme.of(context).colorScheme.primaryContainer : Theme.of(context).colorScheme.surface.withOpacity(0.5),
                       borderRadius: BorderRadius.circular(8),
                       border: Border.all(
-                        color: isSelected ? Colors.white : Colors.white30,
+                        color: isSelected ? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.outline,
                         width: isSelected ? 2 : 1,
                       ),
                     ),
@@ -49,7 +49,7 @@ class BackgroundSelector extends ConsumerWidget {
                           theme.displayName,
                           style: TextStyle(
                             fontSize: 10,
-                            color: isSelected ? Colors.white : Colors.white70,
+                            color: isSelected ? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],

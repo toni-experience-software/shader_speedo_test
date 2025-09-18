@@ -9,7 +9,8 @@ class ConfigManagementPanel extends ConsumerStatefulWidget {
   const ConfigManagementPanel({super.key, this.isVisible = true});
 
   @override
-  ConsumerState<ConfigManagementPanel> createState() => _ConfigManagementPanelState();
+  ConsumerState<ConfigManagementPanel> createState() =>
+      _ConfigManagementPanelState();
 }
 
 class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
@@ -25,14 +26,20 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           decoration: BoxDecoration(
-            color: config.isActive ? Colors.white.withOpacity(0.1) : Colors.transparent,
+            color: config.isActive
+                ? Theme.of(context).colorScheme.primaryContainer
+                : Colors.transparent,
             borderRadius: BorderRadius.circular(4),
           ),
           child: Row(
             children: [
               Icon(
-                config.isActive ? Icons.radio_button_checked : Icons.radio_button_unchecked,
-                color: config.isActive ? Colors.white : Colors.white70,
+                config.isActive
+                    ? Icons.radio_button_checked
+                    : Icons.radio_button_unchecked,
+                color: config.isActive
+                    ? Theme.of(context).colorScheme.onSurface
+                    : Theme.of(context).colorScheme.onSurfaceVariant,
                 size: 18,
               ),
               const SizedBox(width: 8),
@@ -41,26 +48,31 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
                   config.name,
                   style: TextStyle(
                     fontSize: 12,
-                    color: config.isActive ? Colors.white : Colors.white70,
-                    fontWeight: config.isActive ? FontWeight.w500 : FontWeight.normal,
+                    color: config.isActive
+                        ? Theme.of(context).colorScheme.onSurface
+                        : Theme.of(context).colorScheme.onSurfaceVariant,
+                    fontWeight: config.isActive
+                        ? FontWeight.w500
+                        : FontWeight.normal,
                   ),
                 ),
               ),
               IconButton(
                 onPressed: () {
-                  ref.read(configListProvider.notifier).copyConfigToClipboard(index);
+                  ref
+                      .read(configListProvider.notifier)
+                      .copyConfigToClipboard(index);
                   _showCopyFeedback(context);
                 },
-                icon: const Icon(
+                icon: Icon(
                   Icons.copy,
                   size: 16,
-                  color: Colors.white54,
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.onSurfaceVariant.withOpacity(0.6),
                 ),
                 padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(
-                  minWidth: 24,
-                  minHeight: 24,
-                ),
+                constraints: const BoxConstraints(minWidth: 24, minHeight: 24),
               ),
             ],
           ),
@@ -79,11 +91,11 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
               onPressed: () {
                 ref.read(configListProvider.notifier).addNewConfig();
               },
-              icon: const Icon(Icons.add, size: 16),
+              icon: Icon(Icons.add, size: 16),
               label: const Text('New', style: TextStyle(fontSize: 11)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white.withOpacity(0.1),
-                foregroundColor: Colors.white,
+                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
+                foregroundColor: Theme.of(context).colorScheme.onSurface,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 minimumSize: const Size(0, 32),
               ),
@@ -98,8 +110,8 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
               icon: const Icon(Icons.delete, size: 16),
               label: const Text('Delete', style: TextStyle(fontSize: 11)),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red.withOpacity(0.2),
-                foregroundColor: Colors.white,
+                backgroundColor: Theme.of(context).colorScheme.errorContainer,
+                foregroundColor: Theme.of(context).colorScheme.onSurface,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 minimumSize: const Size(0, 32),
               ),
@@ -113,27 +125,40 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
   void _showDeleteConfirmation() {
     final configs = ref.read(configListProvider);
     final activeConfig = configs.firstWhere((config) => config.isActive);
-    
+
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: Colors.black87,
-        title: const Text('Delete Config', style: TextStyle(color: Colors.white)),
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        title: Text(
+          'Delete Config',
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
+        ),
         content: Text(
           'Are you sure you want to delete "${activeConfig.name}"?',
-          style: const TextStyle(color: Colors.white70),
+          style: TextStyle(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel', style: TextStyle(color: Colors.white70)),
+            child: Text(
+              'Cancel',
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
+            ),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context);
               ref.read(configListProvider.notifier).deleteCurrentConfig();
             },
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(
+              'Delete',
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
+            ),
           ),
         ],
       ),
@@ -143,11 +168,11 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
   void _showCopyFeedback(BuildContext context) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: const Text(
+        content: Text(
           'Config JSON copied to clipboard',
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurface),
         ),
-        backgroundColor: Colors.black87,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         duration: const Duration(seconds: 2),
         behavior: SnackBarBehavior.floating,
         margin: const EdgeInsets.all(16),
@@ -157,7 +182,7 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
 
   Widget _buildConfigList() {
     final configs = ref.watch(configListProvider);
-    
+
     return Column(
       children: [
         // Config list
@@ -189,9 +214,9 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
           maxHeight: MediaQuery.of(context).size.height - 100,
         ),
         decoration: BoxDecoration(
-          color: Colors.black.withOpacity(0.8),
+          color: Theme.of(context).colorScheme.surface,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: Colors.white30),
+          border: Border.all(color: Theme.of(context).colorScheme.outline),
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -199,8 +224,8 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
             // Header
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: const BoxDecoration(
-                color: Colors.black54,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surfaceContainerHigh,
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(8),
                   topRight: Radius.circular(8),
@@ -208,10 +233,10 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
               ),
               child: Row(
                 children: [
-                  const Text(
+                  Text(
                     'Config Management',
                     style: TextStyle(
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onSurface,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -224,7 +249,7 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
                     },
                     icon: Icon(
                       _isExpanded ? Icons.expand_less : Icons.expand_more,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ],
@@ -232,9 +257,7 @@ class _ConfigManagementPanelState extends ConsumerState<ConfigManagementPanel> {
             ),
             if (_isExpanded) ...[
               // Config list and actions
-              Expanded(
-                child: _buildConfigList(),
-              ),
+              Expanded(child: _buildConfigList()),
             ],
           ],
         ),

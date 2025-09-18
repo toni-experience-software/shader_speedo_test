@@ -31,6 +31,7 @@ sealed class ShaderParameters with _$ShaderParameters {
     @Default(0.0) double paintReflect,
     @Default(2.2) double paintSpecExp,
     @Default(0.0) double paintLift,
+    @Default(1.0) double animationSpeed,
   }) = _ShaderParameters;
 
   factory ShaderParameters.fromJson(Map<String, dynamic> json) => _$ShaderParametersFromJson(json);

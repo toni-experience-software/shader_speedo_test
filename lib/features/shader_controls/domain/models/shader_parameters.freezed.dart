@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ShaderParameters {
 
- double get crossSharp; double get lineHeight; double get alongFalloff; double get intensityGain; double get stretch; double get woodTiling; double get brushAngle; double get grainGamma; double get slopeGain; double get reflectance; double get revealGain; double get specGain; double get specPower; double get colorTint;@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color get colorPos;@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color get colorNeg; double get printGamma; double get paintReflect; double get paintSpecExp; double get paintLift;
+ double get crossSharp; double get lineHeight; double get alongFalloff; double get intensityGain; double get stretch; double get woodTiling; double get brushAngle; double get grainGamma; double get slopeGain; double get reflectance; double get revealGain; double get specGain; double get specPower; double get colorTint;@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color get colorPos;@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color get colorNeg; double get printGamma; double get paintReflect; double get paintSpecExp; double get paintLift; double get animationSpeed;
 /// Create a copy of ShaderParameters
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $ShaderParametersCopyWith<ShaderParameters> get copyWith => _$ShaderParametersCo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShaderParameters&&(identical(other.crossSharp, crossSharp) || other.crossSharp == crossSharp)&&(identical(other.lineHeight, lineHeight) || other.lineHeight == lineHeight)&&(identical(other.alongFalloff, alongFalloff) || other.alongFalloff == alongFalloff)&&(identical(other.intensityGain, intensityGain) || other.intensityGain == intensityGain)&&(identical(other.stretch, stretch) || other.stretch == stretch)&&(identical(other.woodTiling, woodTiling) || other.woodTiling == woodTiling)&&(identical(other.brushAngle, brushAngle) || other.brushAngle == brushAngle)&&(identical(other.grainGamma, grainGamma) || other.grainGamma == grainGamma)&&(identical(other.slopeGain, slopeGain) || other.slopeGain == slopeGain)&&(identical(other.reflectance, reflectance) || other.reflectance == reflectance)&&(identical(other.revealGain, revealGain) || other.revealGain == revealGain)&&(identical(other.specGain, specGain) || other.specGain == specGain)&&(identical(other.specPower, specPower) || other.specPower == specPower)&&(identical(other.colorTint, colorTint) || other.colorTint == colorTint)&&(identical(other.colorPos, colorPos) || other.colorPos == colorPos)&&(identical(other.colorNeg, colorNeg) || other.colorNeg == colorNeg)&&(identical(other.printGamma, printGamma) || other.printGamma == printGamma)&&(identical(other.paintReflect, paintReflect) || other.paintReflect == paintReflect)&&(identical(other.paintSpecExp, paintSpecExp) || other.paintSpecExp == paintSpecExp)&&(identical(other.paintLift, paintLift) || other.paintLift == paintLift));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ShaderParameters&&(identical(other.crossSharp, crossSharp) || other.crossSharp == crossSharp)&&(identical(other.lineHeight, lineHeight) || other.lineHeight == lineHeight)&&(identical(other.alongFalloff, alongFalloff) || other.alongFalloff == alongFalloff)&&(identical(other.intensityGain, intensityGain) || other.intensityGain == intensityGain)&&(identical(other.stretch, stretch) || other.stretch == stretch)&&(identical(other.woodTiling, woodTiling) || other.woodTiling == woodTiling)&&(identical(other.brushAngle, brushAngle) || other.brushAngle == brushAngle)&&(identical(other.grainGamma, grainGamma) || other.grainGamma == grainGamma)&&(identical(other.slopeGain, slopeGain) || other.slopeGain == slopeGain)&&(identical(other.reflectance, reflectance) || other.reflectance == reflectance)&&(identical(other.revealGain, revealGain) || other.revealGain == revealGain)&&(identical(other.specGain, specGain) || other.specGain == specGain)&&(identical(other.specPower, specPower) || other.specPower == specPower)&&(identical(other.colorTint, colorTint) || other.colorTint == colorTint)&&(identical(other.colorPos, colorPos) || other.colorPos == colorPos)&&(identical(other.colorNeg, colorNeg) || other.colorNeg == colorNeg)&&(identical(other.printGamma, printGamma) || other.printGamma == printGamma)&&(identical(other.paintReflect, paintReflect) || other.paintReflect == paintReflect)&&(identical(other.paintSpecExp, paintSpecExp) || other.paintSpecExp == paintSpecExp)&&(identical(other.paintLift, paintLift) || other.paintLift == paintLift)&&(identical(other.animationSpeed, animationSpeed) || other.animationSpeed == animationSpeed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,crossSharp,lineHeight,alongFalloff,intensityGain,stretch,woodTiling,brushAngle,grainGamma,slopeGain,reflectance,revealGain,specGain,specPower,colorTint,colorPos,colorNeg,printGamma,paintReflect,paintSpecExp,paintLift]);
+int get hashCode => Object.hashAll([runtimeType,crossSharp,lineHeight,alongFalloff,intensityGain,stretch,woodTiling,brushAngle,grainGamma,slopeGain,reflectance,revealGain,specGain,specPower,colorTint,colorPos,colorNeg,printGamma,paintReflect,paintSpecExp,paintLift,animationSpeed]);
 
 @override
 String toString() {
-  return 'ShaderParameters(crossSharp: $crossSharp, lineHeight: $lineHeight, alongFalloff: $alongFalloff, intensityGain: $intensityGain, stretch: $stretch, woodTiling: $woodTiling, brushAngle: $brushAngle, grainGamma: $grainGamma, slopeGain: $slopeGain, reflectance: $reflectance, revealGain: $revealGain, specGain: $specGain, specPower: $specPower, colorTint: $colorTint, colorPos: $colorPos, colorNeg: $colorNeg, printGamma: $printGamma, paintReflect: $paintReflect, paintSpecExp: $paintSpecExp, paintLift: $paintLift)';
+  return 'ShaderParameters(crossSharp: $crossSharp, lineHeight: $lineHeight, alongFalloff: $alongFalloff, intensityGain: $intensityGain, stretch: $stretch, woodTiling: $woodTiling, brushAngle: $brushAngle, grainGamma: $grainGamma, slopeGain: $slopeGain, reflectance: $reflectance, revealGain: $revealGain, specGain: $specGain, specPower: $specPower, colorTint: $colorTint, colorPos: $colorPos, colorNeg: $colorNeg, printGamma: $printGamma, paintReflect: $paintReflect, paintSpecExp: $paintSpecExp, paintLift: $paintLift, animationSpeed: $animationSpeed)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $ShaderParametersCopyWith<$Res>  {
   factory $ShaderParametersCopyWith(ShaderParameters value, $Res Function(ShaderParameters) _then) = _$ShaderParametersCopyWithImpl;
 @useResult
 $Res call({
- double crossSharp, double lineHeight, double alongFalloff, double intensityGain, double stretch, double woodTiling, double brushAngle, double grainGamma, double slopeGain, double reflectance, double revealGain, double specGain, double specPower, double colorTint,@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color colorPos,@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color colorNeg, double printGamma, double paintReflect, double paintSpecExp, double paintLift
+ double crossSharp, double lineHeight, double alongFalloff, double intensityGain, double stretch, double woodTiling, double brushAngle, double grainGamma, double slopeGain, double reflectance, double revealGain, double specGain, double specPower, double colorTint,@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color colorPos,@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color colorNeg, double printGamma, double paintReflect, double paintSpecExp, double paintLift, double animationSpeed
 });
 
 
@@ -65,7 +65,7 @@ class _$ShaderParametersCopyWithImpl<$Res>
 
 /// Create a copy of ShaderParameters
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? crossSharp = null,Object? lineHeight = null,Object? alongFalloff = null,Object? intensityGain = null,Object? stretch = null,Object? woodTiling = null,Object? brushAngle = null,Object? grainGamma = null,Object? slopeGain = null,Object? reflectance = null,Object? revealGain = null,Object? specGain = null,Object? specPower = null,Object? colorTint = null,Object? colorPos = null,Object? colorNeg = null,Object? printGamma = null,Object? paintReflect = null,Object? paintSpecExp = null,Object? paintLift = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? crossSharp = null,Object? lineHeight = null,Object? alongFalloff = null,Object? intensityGain = null,Object? stretch = null,Object? woodTiling = null,Object? brushAngle = null,Object? grainGamma = null,Object? slopeGain = null,Object? reflectance = null,Object? revealGain = null,Object? specGain = null,Object? specPower = null,Object? colorTint = null,Object? colorPos = null,Object? colorNeg = null,Object? printGamma = null,Object? paintReflect = null,Object? paintSpecExp = null,Object? paintLift = null,Object? animationSpeed = null,}) {
   return _then(_self.copyWith(
 crossSharp: null == crossSharp ? _self.crossSharp : crossSharp // ignore: cast_nullable_to_non_nullable
 as double,lineHeight: null == lineHeight ? _self.lineHeight : lineHeight // ignore: cast_nullable_to_non_nullable
@@ -87,6 +87,7 @@ as Color,printGamma: null == printGamma ? _self.printGamma : printGamma // ignor
 as double,paintReflect: null == paintReflect ? _self.paintReflect : paintReflect // ignore: cast_nullable_to_non_nullable
 as double,paintSpecExp: null == paintSpecExp ? _self.paintSpecExp : paintSpecExp // ignore: cast_nullable_to_non_nullable
 as double,paintLift: null == paintLift ? _self.paintLift : paintLift // ignore: cast_nullable_to_non_nullable
+as double,animationSpeed: null == animationSpeed ? _self.animationSpeed : animationSpeed // ignore: cast_nullable_to_non_nullable
 as double,
   ));
 }
@@ -169,10 +170,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double crossSharp,  double lineHeight,  double alongFalloff,  double intensityGain,  double stretch,  double woodTiling,  double brushAngle,  double grainGamma,  double slopeGain,  double reflectance,  double revealGain,  double specGain,  double specPower,  double colorTint, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorPos, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorNeg,  double printGamma,  double paintReflect,  double paintSpecExp,  double paintLift)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( double crossSharp,  double lineHeight,  double alongFalloff,  double intensityGain,  double stretch,  double woodTiling,  double brushAngle,  double grainGamma,  double slopeGain,  double reflectance,  double revealGain,  double specGain,  double specPower,  double colorTint, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorPos, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorNeg,  double printGamma,  double paintReflect,  double paintSpecExp,  double paintLift,  double animationSpeed)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ShaderParameters() when $default != null:
-return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.intensityGain,_that.stretch,_that.woodTiling,_that.brushAngle,_that.grainGamma,_that.slopeGain,_that.reflectance,_that.revealGain,_that.specGain,_that.specPower,_that.colorTint,_that.colorPos,_that.colorNeg,_that.printGamma,_that.paintReflect,_that.paintSpecExp,_that.paintLift);case _:
+return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.intensityGain,_that.stretch,_that.woodTiling,_that.brushAngle,_that.grainGamma,_that.slopeGain,_that.reflectance,_that.revealGain,_that.specGain,_that.specPower,_that.colorTint,_that.colorPos,_that.colorNeg,_that.printGamma,_that.paintReflect,_that.paintSpecExp,_that.paintLift,_that.animationSpeed);case _:
   return orElse();
 
 }
@@ -190,10 +191,10 @@ return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.inten
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double crossSharp,  double lineHeight,  double alongFalloff,  double intensityGain,  double stretch,  double woodTiling,  double brushAngle,  double grainGamma,  double slopeGain,  double reflectance,  double revealGain,  double specGain,  double specPower,  double colorTint, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorPos, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorNeg,  double printGamma,  double paintReflect,  double paintSpecExp,  double paintLift)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( double crossSharp,  double lineHeight,  double alongFalloff,  double intensityGain,  double stretch,  double woodTiling,  double brushAngle,  double grainGamma,  double slopeGain,  double reflectance,  double revealGain,  double specGain,  double specPower,  double colorTint, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorPos, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorNeg,  double printGamma,  double paintReflect,  double paintSpecExp,  double paintLift,  double animationSpeed)  $default,) {final _that = this;
 switch (_that) {
 case _ShaderParameters():
-return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.intensityGain,_that.stretch,_that.woodTiling,_that.brushAngle,_that.grainGamma,_that.slopeGain,_that.reflectance,_that.revealGain,_that.specGain,_that.specPower,_that.colorTint,_that.colorPos,_that.colorNeg,_that.printGamma,_that.paintReflect,_that.paintSpecExp,_that.paintLift);}
+return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.intensityGain,_that.stretch,_that.woodTiling,_that.brushAngle,_that.grainGamma,_that.slopeGain,_that.reflectance,_that.revealGain,_that.specGain,_that.specPower,_that.colorTint,_that.colorPos,_that.colorNeg,_that.printGamma,_that.paintReflect,_that.paintSpecExp,_that.paintLift,_that.animationSpeed);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -207,10 +208,10 @@ return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.inten
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double crossSharp,  double lineHeight,  double alongFalloff,  double intensityGain,  double stretch,  double woodTiling,  double brushAngle,  double grainGamma,  double slopeGain,  double reflectance,  double revealGain,  double specGain,  double specPower,  double colorTint, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorPos, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorNeg,  double printGamma,  double paintReflect,  double paintSpecExp,  double paintLift)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( double crossSharp,  double lineHeight,  double alongFalloff,  double intensityGain,  double stretch,  double woodTiling,  double brushAngle,  double grainGamma,  double slopeGain,  double reflectance,  double revealGain,  double specGain,  double specPower,  double colorTint, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorPos, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson)  Color colorNeg,  double printGamma,  double paintReflect,  double paintSpecExp,  double paintLift,  double animationSpeed)?  $default,) {final _that = this;
 switch (_that) {
 case _ShaderParameters() when $default != null:
-return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.intensityGain,_that.stretch,_that.woodTiling,_that.brushAngle,_that.grainGamma,_that.slopeGain,_that.reflectance,_that.revealGain,_that.specGain,_that.specPower,_that.colorTint,_that.colorPos,_that.colorNeg,_that.printGamma,_that.paintReflect,_that.paintSpecExp,_that.paintLift);case _:
+return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.intensityGain,_that.stretch,_that.woodTiling,_that.brushAngle,_that.grainGamma,_that.slopeGain,_that.reflectance,_that.revealGain,_that.specGain,_that.specPower,_that.colorTint,_that.colorPos,_that.colorNeg,_that.printGamma,_that.paintReflect,_that.paintSpecExp,_that.paintLift,_that.animationSpeed);case _:
   return null;
 
 }
@@ -222,7 +223,7 @@ return $default(_that.crossSharp,_that.lineHeight,_that.alongFalloff,_that.inten
 @JsonSerializable()
 
 class _ShaderParameters extends ShaderParameters {
-  const _ShaderParameters({this.crossSharp = 980.0, this.lineHeight = 0.10, this.alongFalloff = .001, this.intensityGain = 0.6, this.stretch = 1.0, this.woodTiling = 1.0, this.brushAngle = 0.0, this.grainGamma = 1.0, this.slopeGain = 0.45, this.reflectance = 0.14, this.revealGain = 5.2, this.specGain = 0.2, this.specPower = 100.0, this.colorTint = 1.0, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) this.colorPos = const Color.fromRGBO(255, 51, 13, 1.0), @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) this.colorNeg = const Color.fromRGBO(64, 140, 255, 1.0), this.printGamma = 1.4, this.paintReflect = 0.0, this.paintSpecExp = 2.2, this.paintLift = 0.0}): super._();
+  const _ShaderParameters({this.crossSharp = 980.0, this.lineHeight = 0.10, this.alongFalloff = .001, this.intensityGain = 0.6, this.stretch = 1.0, this.woodTiling = 1.0, this.brushAngle = 0.0, this.grainGamma = 1.0, this.slopeGain = 0.45, this.reflectance = 0.14, this.revealGain = 5.2, this.specGain = 0.2, this.specPower = 100.0, this.colorTint = 1.0, @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) this.colorPos = const Color.fromRGBO(255, 51, 13, 1.0), @JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) this.colorNeg = const Color.fromRGBO(64, 140, 255, 1.0), this.printGamma = 1.4, this.paintReflect = 0.0, this.paintSpecExp = 2.2, this.paintLift = 0.0, this.animationSpeed = 1.0}): super._();
   factory _ShaderParameters.fromJson(Map<String, dynamic> json) => _$ShaderParametersFromJson(json);
 
 @override@JsonKey() final  double crossSharp;
@@ -245,6 +246,7 @@ class _ShaderParameters extends ShaderParameters {
 @override@JsonKey() final  double paintReflect;
 @override@JsonKey() final  double paintSpecExp;
 @override@JsonKey() final  double paintLift;
+@override@JsonKey() final  double animationSpeed;
 
 /// Create a copy of ShaderParameters
 /// with the given fields replaced by the non-null parameter values.
@@ -259,16 +261,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShaderParameters&&(identical(other.crossSharp, crossSharp) || other.crossSharp == crossSharp)&&(identical(other.lineHeight, lineHeight) || other.lineHeight == lineHeight)&&(identical(other.alongFalloff, alongFalloff) || other.alongFalloff == alongFalloff)&&(identical(other.intensityGain, intensityGain) || other.intensityGain == intensityGain)&&(identical(other.stretch, stretch) || other.stretch == stretch)&&(identical(other.woodTiling, woodTiling) || other.woodTiling == woodTiling)&&(identical(other.brushAngle, brushAngle) || other.brushAngle == brushAngle)&&(identical(other.grainGamma, grainGamma) || other.grainGamma == grainGamma)&&(identical(other.slopeGain, slopeGain) || other.slopeGain == slopeGain)&&(identical(other.reflectance, reflectance) || other.reflectance == reflectance)&&(identical(other.revealGain, revealGain) || other.revealGain == revealGain)&&(identical(other.specGain, specGain) || other.specGain == specGain)&&(identical(other.specPower, specPower) || other.specPower == specPower)&&(identical(other.colorTint, colorTint) || other.colorTint == colorTint)&&(identical(other.colorPos, colorPos) || other.colorPos == colorPos)&&(identical(other.colorNeg, colorNeg) || other.colorNeg == colorNeg)&&(identical(other.printGamma, printGamma) || other.printGamma == printGamma)&&(identical(other.paintReflect, paintReflect) || other.paintReflect == paintReflect)&&(identical(other.paintSpecExp, paintSpecExp) || other.paintSpecExp == paintSpecExp)&&(identical(other.paintLift, paintLift) || other.paintLift == paintLift));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ShaderParameters&&(identical(other.crossSharp, crossSharp) || other.crossSharp == crossSharp)&&(identical(other.lineHeight, lineHeight) || other.lineHeight == lineHeight)&&(identical(other.alongFalloff, alongFalloff) || other.alongFalloff == alongFalloff)&&(identical(other.intensityGain, intensityGain) || other.intensityGain == intensityGain)&&(identical(other.stretch, stretch) || other.stretch == stretch)&&(identical(other.woodTiling, woodTiling) || other.woodTiling == woodTiling)&&(identical(other.brushAngle, brushAngle) || other.brushAngle == brushAngle)&&(identical(other.grainGamma, grainGamma) || other.grainGamma == grainGamma)&&(identical(other.slopeGain, slopeGain) || other.slopeGain == slopeGain)&&(identical(other.reflectance, reflectance) || other.reflectance == reflectance)&&(identical(other.revealGain, revealGain) || other.revealGain == revealGain)&&(identical(other.specGain, specGain) || other.specGain == specGain)&&(identical(other.specPower, specPower) || other.specPower == specPower)&&(identical(other.colorTint, colorTint) || other.colorTint == colorTint)&&(identical(other.colorPos, colorPos) || other.colorPos == colorPos)&&(identical(other.colorNeg, colorNeg) || other.colorNeg == colorNeg)&&(identical(other.printGamma, printGamma) || other.printGamma == printGamma)&&(identical(other.paintReflect, paintReflect) || other.paintReflect == paintReflect)&&(identical(other.paintSpecExp, paintSpecExp) || other.paintSpecExp == paintSpecExp)&&(identical(other.paintLift, paintLift) || other.paintLift == paintLift)&&(identical(other.animationSpeed, animationSpeed) || other.animationSpeed == animationSpeed));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hashAll([runtimeType,crossSharp,lineHeight,alongFalloff,intensityGain,stretch,woodTiling,brushAngle,grainGamma,slopeGain,reflectance,revealGain,specGain,specPower,colorTint,colorPos,colorNeg,printGamma,paintReflect,paintSpecExp,paintLift]);
+int get hashCode => Object.hashAll([runtimeType,crossSharp,lineHeight,alongFalloff,intensityGain,stretch,woodTiling,brushAngle,grainGamma,slopeGain,reflectance,revealGain,specGain,specPower,colorTint,colorPos,colorNeg,printGamma,paintReflect,paintSpecExp,paintLift,animationSpeed]);
 
 @override
 String toString() {
-  return 'ShaderParameters(crossSharp: $crossSharp, lineHeight: $lineHeight, alongFalloff: $alongFalloff, intensityGain: $intensityGain, stretch: $stretch, woodTiling: $woodTiling, brushAngle: $brushAngle, grainGamma: $grainGamma, slopeGain: $slopeGain, reflectance: $reflectance, revealGain: $revealGain, specGain: $specGain, specPower: $specPower, colorTint: $colorTint, colorPos: $colorPos, colorNeg: $colorNeg, printGamma: $printGamma, paintReflect: $paintReflect, paintSpecExp: $paintSpecExp, paintLift: $paintLift)';
+  return 'ShaderParameters(crossSharp: $crossSharp, lineHeight: $lineHeight, alongFalloff: $alongFalloff, intensityGain: $intensityGain, stretch: $stretch, woodTiling: $woodTiling, brushAngle: $brushAngle, grainGamma: $grainGamma, slopeGain: $slopeGain, reflectance: $reflectance, revealGain: $revealGain, specGain: $specGain, specPower: $specPower, colorTint: $colorTint, colorPos: $colorPos, colorNeg: $colorNeg, printGamma: $printGamma, paintReflect: $paintReflect, paintSpecExp: $paintSpecExp, paintLift: $paintLift, animationSpeed: $animationSpeed)';
 }
 
 
@@ -279,7 +281,7 @@ abstract mixin class _$ShaderParametersCopyWith<$Res> implements $ShaderParamete
   factory _$ShaderParametersCopyWith(_ShaderParameters value, $Res Function(_ShaderParameters) _then) = __$ShaderParametersCopyWithImpl;
 @override @useResult
 $Res call({
- double crossSharp, double lineHeight, double alongFalloff, double intensityGain, double stretch, double woodTiling, double brushAngle, double grainGamma, double slopeGain, double reflectance, double revealGain, double specGain, double specPower, double colorTint,@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color colorPos,@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color colorNeg, double printGamma, double paintReflect, double paintSpecExp, double paintLift
+ double crossSharp, double lineHeight, double alongFalloff, double intensityGain, double stretch, double woodTiling, double brushAngle, double grainGamma, double slopeGain, double reflectance, double revealGain, double specGain, double specPower, double colorTint,@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color colorPos,@JsonKey(fromJson: _colorFromJson, toJson: _colorToJson) Color colorNeg, double printGamma, double paintReflect, double paintSpecExp, double paintLift, double animationSpeed
 });
 
 
@@ -296,7 +298,7 @@ class __$ShaderParametersCopyWithImpl<$Res>
 
 /// Create a copy of ShaderParameters
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? crossSharp = null,Object? lineHeight = null,Object? alongFalloff = null,Object? intensityGain = null,Object? stretch = null,Object? woodTiling = null,Object? brushAngle = null,Object? grainGamma = null,Object? slopeGain = null,Object? reflectance = null,Object? revealGain = null,Object? specGain = null,Object? specPower = null,Object? colorTint = null,Object? colorPos = null,Object? colorNeg = null,Object? printGamma = null,Object? paintReflect = null,Object? paintSpecExp = null,Object? paintLift = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? crossSharp = null,Object? lineHeight = null,Object? alongFalloff = null,Object? intensityGain = null,Object? stretch = null,Object? woodTiling = null,Object? brushAngle = null,Object? grainGamma = null,Object? slopeGain = null,Object? reflectance = null,Object? revealGain = null,Object? specGain = null,Object? specPower = null,Object? colorTint = null,Object? colorPos = null,Object? colorNeg = null,Object? printGamma = null,Object? paintReflect = null,Object? paintSpecExp = null,Object? paintLift = null,Object? animationSpeed = null,}) {
   return _then(_ShaderParameters(
 crossSharp: null == crossSharp ? _self.crossSharp : crossSharp // ignore: cast_nullable_to_non_nullable
 as double,lineHeight: null == lineHeight ? _self.lineHeight : lineHeight // ignore: cast_nullable_to_non_nullable
@@ -318,6 +320,7 @@ as Color,printGamma: null == printGamma ? _self.printGamma : printGamma // ignor
 as double,paintReflect: null == paintReflect ? _self.paintReflect : paintReflect // ignore: cast_nullable_to_non_nullable
 as double,paintSpecExp: null == paintSpecExp ? _self.paintSpecExp : paintSpecExp // ignore: cast_nullable_to_non_nullable
 as double,paintLift: null == paintLift ? _self.paintLift : paintLift // ignore: cast_nullable_to_non_nullable
+as double,animationSpeed: null == animationSpeed ? _self.animationSpeed : animationSpeed // ignore: cast_nullable_to_non_nullable
 as double,
   ));
 }

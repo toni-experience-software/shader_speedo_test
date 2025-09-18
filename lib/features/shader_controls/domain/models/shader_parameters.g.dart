@@ -32,6 +32,7 @@ _ShaderParameters _$ShaderParametersFromJson(Map<String, dynamic> json) =>
       paintReflect: (json['paintReflect'] as num?)?.toDouble() ?? 0.0,
       paintSpecExp: (json['paintSpecExp'] as num?)?.toDouble() ?? 2.2,
       paintLift: (json['paintLift'] as num?)?.toDouble() ?? 0.0,
+      animationSpeed: (json['animationSpeed'] as num?)?.toDouble() ?? 1.0,
     );
 
 Map<String, dynamic> _$ShaderParametersToJson(_ShaderParameters instance) =>
@@ -56,4 +57,5 @@ Map<String, dynamic> _$ShaderParametersToJson(_ShaderParameters instance) =>
       'paintReflect': instance.paintReflect,
       'paintSpecExp': instance.paintSpecExp,
       'paintLift': instance.paintLift,
+      'animationSpeed': instance.animationSpeed,
     };

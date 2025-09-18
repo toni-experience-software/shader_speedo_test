@@ -70,19 +70,33 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProvid
     const dt = 1 / 60.0;
     _t += dt;
 
-    // target motion - triangle wave (10 o'clock -> 2 o'clock -> 10 o'clock)
-    final cycleTime = _t * 0.02; // much slower - ~50 second cycle
+    // Get animation speed from current shader parameters
+    final shaderParams = ref.read(shaderControlParameterProvider);
+    
+    // New animation sequence: 10 → 12 → 2 → 10 o'clock with configurable speed
+    final cycleTime = _t * (shaderParams.animationSpeed * 0.02);
     final cyclePhase = cycleTime % 1.0; // 0 to 1 repeating
-    
-    // Triangle wave: 0->1->0 over one cycle
-    final target = cyclePhase <= 0.5 
-        ? cyclePhase * 2.0          // 0 to 1 (10 o'clock to 2 o'clock)
-        : 2.0 - cyclePhase * 2.0;   // 1 to 0 (2 o'clock to 10 o'clock)
-    
-    // 10 o'clock = -60°, 2 o'clock = +60°, but let's be more precise:
-    // 10 o'clock = -60°, 2 o'clock = +60°
-    final minDeg = -60.0, maxDeg = 60.0; // 10 o'clock to 2 o'clock
-    final targetAngle = (minDeg + target * (maxDeg - minDeg)) * math.pi / 180.0;
+
+    // Multi-stage animation with pause at 12 o'clock
+    double target;
+    if (cyclePhase <= 0.33) {
+      // Stage 1: 10→12 o'clock (-60° to 0°)
+      target = cyclePhase / 0.33 * 0.5; // 0 to 0.5
+    } else if (cyclePhase <= 0.5) {
+      // Stage 2: Pause at 12 o'clock
+      target = 0.5;
+    } else if (cyclePhase <= 0.83) {
+      // Stage 3: 12→2 o'clock (0° to +60°)
+      final progress = (cyclePhase - 0.5) / 0.33;
+      target = 0.5 + progress * 0.5; // 0.5 to 1.0
+    } else {
+      // Stage 4: 2→10 o'clock (+60° to -60°)
+      final progress = (cyclePhase - 0.83) / 0.17;
+      target = 1.0 - progress; // 1.0 to 0.0
+    }
+
+    // Convert target (0-1) to angle: 10 o'clock (-60°) to 2 o'clock (+60°)
+    final targetAngle = (-60.0 + target * 120.0) * math.pi / 180.0;
 
     // damped follow with more realistic physics
     const k = 5.0;          // spring constant (reduced for smoother motion)
@@ -268,8 +282,8 @@ class _GlowAndNeedlePainter extends CustomPainter {
     // Use the same clipped tip position as sent to shader
     final tip = clippedTipPx;
     final needlePaint = Paint()
-      ..color = Colors.white
-      ..strokeWidth = 2
+      ..color = Colors.red
+      ..strokeWidth = 4
       ..strokeCap = StrokeCap.round;
 
     canvas.save();

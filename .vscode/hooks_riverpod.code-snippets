@@ -1,0 +1,44 @@
+{	
+	"Hook Consumer imports": {
+	  "scope": "dart",
+	  "prefix": "importhc",
+	  "description": "Create HookConsumerWidget relevant imports",
+	  "body": [
+		"import 'package:flutter/material.dart';",
+		"import 'package:hooks_riverpod/hooks_riverpod.dart';",
+		""
+	  ]
+	},
+	"Hook Consumer Stateless Widget": {
+	  "scope": "dart",
+	  "prefix": "stlhc",
+	  "description": "Create a HookConsumerWidget",
+	  "body": [
+		"class $1 extends HookConsumerWidget {",
+		"\tconst $1({super.key});",
+		"\t@override",
+		"\tWidget build(BuildContext context, WidgetRef ref) {",
+		"\t\treturn Placeholder(child: Text('$1'));",
+		"\t}",
+		"}"
+	  ]
+	},
+	"Hook Consumer Stateful Widget": {
+	  "scope": "dart",
+	  "prefix": "stfhc",
+	  "description": "Create a StatefulHookConsumerWidget",
+	  "body": [
+		"class $1 extends StatefulHookConsumerWidget {",
+		"\tconst $1({super.key})\n",
+		"\t@override",
+		"\tConsumerState<ConsumerStatefulWidget> createState() => _$1State();",
+		"}",
+		"class _$1State extends ConsumerState<$1> {",
+		"\t@override",
+		"\tWidget build(BuildContext context) {",
+		"\t\treturn Placeholder(child: Text('$1'));",
+		"\t}",
+		"}"
+	  ]
+	}
+  }

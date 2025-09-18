@@ -1,13 +1,14 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:shader_speedo_test/features/shader_controls/domain/models/shader_parameters.dart';
 import 'shader_controls.dart';
 
-void main() => runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: SpeedoDemo()));
+void main() => runApp(ProviderScope(child: const MaterialApp(debugShowCheckedModeBanner: false, home: SpeedoDemo())));
 
 class SpeedoDemo extends StatefulWidget {
   const SpeedoDemo({super.key});
@@ -137,11 +138,9 @@ class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateM
           ),
           // Shader controls panel
           ShaderControlPanel(
-            parameters: _shaderParams,
+
             isVisible: _showControls,
-            onChanged: () {
-              setState(() {}); // Trigger repaint
-            },
+        
           ),
         ],
       ),

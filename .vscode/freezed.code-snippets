@@ -1,0 +1,59 @@
+{
+	"Freezed Imports": {
+		"scope": "dart",
+		"prefix": "importfrzd",
+		"description": "Import and part directive for freezed class",
+		"body": [
+		  "import 'package:freezed_annotation/freezed_annotation.dart';",
+		  "",
+		  "part '$TM_FILENAME_BASE.freezed.dart';",
+		  "",
+		]
+	},
+	"Freezed JSON Imports": {
+		"scope": "dart",
+		"prefix": "importfrzdJson",
+		"description": "Import and part directive for freezed JSON serializable class",
+		"body": [
+		  "import 'package:freezed_annotation/freezed_annotation.dart';",
+		  "",
+		  "part '$TM_FILENAME_BASE.freezed.dart';",
+		  "part '$TM_FILENAME_BASE.g.dart';",
+		  "",
+		]
+	},
+	"Freezed Class": {
+		"scope": "dart",
+		"prefix": "frzd",
+		"description": "Create a freezed class from the file name",
+		"body": [
+		  "@freezed",
+		  "sealed class ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/} with _$${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/} {",
+		  "",
+		  "\tconst factory ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/}({",
+		  "\t\trequired $parameter,",
+		  "\t}) = _${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/};",
+		  "",
+		  "\tconst ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/}._();",
+		  "}",
+		]
+	  },
+	  "Freezed JSON class": {
+		"scope": "dart",
+		"prefix": "frzdJson",
+		"description": "Create a freezed class from the file name with JSON methods",
+		"body": [
+		  "@freezed",
+		  "sealed class ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/} with _$${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/} {",
+	  
+		  "\tconst factory ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/}({",
+		  "\t\trequired $parameter,",
+		  "\t}) = _${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/};",
+		  "",
+		  "\tfactory ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/}.fromJson(Map<String, dynamic> json) => _$${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/}FromJson(json);",
+		  "",
+		  "\tconst ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/}._();",
+		  "}",
+		]
+	  },
+}

@@ -1,146 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:shader_speedo_test/features/shader_controls/domain/providers/shader_control_notifier.dart';
 
-class ShaderParameters {
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is ShaderParameters &&
-        other.crossSharp == crossSharp &&
-        other.lineHeight == lineHeight &&
-        other.alongFalloff == alongFalloff &&
-        other.intensityGain == intensityGain &&
-        other.stretch == stretch &&
-        other.woodTiling == woodTiling &&
-        other.brushAngle == brushAngle &&
-        other.grainGamma == grainGamma &&
-        other.slopeGain == slopeGain &&
-        other.reflectance == reflectance &&
-        other.revealGain == revealGain &&
-        other.specGain == specGain &&
-        other.specPower == specPower &&
-        other.colorTint == colorTint &&
-        other.colorPos == colorPos &&
-        other.colorNeg == colorNeg &&
-        other.printGamma == printGamma &&
-        other.paintReflect == paintReflect &&
-        other.paintSpecExp == paintSpecExp &&
-        other.paintLift == paintLift;
-  }
 
-  @override
-  int get hashCode => Object.hashAll([
-        crossSharp,
-        lineHeight,
-        alongFalloff,
-        intensityGain,
-        stretch,
-        woodTiling,
-        brushAngle,
-        grainGamma,
-        slopeGain,
-        reflectance,
-        revealGain,
-        specGain,
-        specPower,
-        colorTint,
-        colorPos,
-        colorNeg,
-        printGamma,
-        paintReflect,
-        paintSpecExp,
-        paintLift,
-      ]);
-  // Light shape
-  double crossSharp = 980.0;
-  double lineHeight = 0.10;
-  double alongFalloff = .001;
-  double intensityGain = 0.6;
-
-  // Material / brush grain
-  double stretch = 1.0;
-  double woodTiling = 1.0;
-  double brushAngle = 0.0;
-  double grainGamma = 1.0;
-  double slopeGain = 0.45;
-
-  // Overall reflectance & "pop"
-  double reflectance = 0.14;
-  double revealGain = 5.2;
-
-  // Specular
-  double specGain = 0.2;
-  double specPower = 100.0;
-
-  // Color controls
-  double colorTint = 1.0;
-  Color colorPos = const Color.fromRGBO(255, 51, 13, 1.0); // (1.0, 0.20, 0.05)
-  Color colorNeg = const Color.fromRGBO(64, 140, 255, 1.0); // (0.25, 0.55, 1.0)
-
-  // Paint / print (London mask)
-  double printGamma = 1.4;
-  double paintReflect = 0.0;
-  double paintSpecExp = 2.2;
-  double paintLift = 0.0;
-
-  // Preset methods
-  void setSubtleOEM() {
-    stretch = 120.0;
-    woodTiling = 4.0;
-    slopeGain = 0.3;
-    reflectance = 0.10;
-    revealGain = 2.0;
-    specGain = 0.1;
-    specPower = 80.0;
-  }
-
-  void setGlossyShowCar() {
-    stretch = 240.0;
-    woodTiling = 6.0;
-    slopeGain = 0.55;
-    reflectance = 0.18;
-    revealGain = 6.0;
-    specGain = 0.6;
-    specPower = 180.0;
-  }
-
-  void setMattePainted() {
-    printGamma = 1.6;
-    paintReflect = 0.05;
-    paintSpecExp = 3.0;
-    paintLift = 0.04;
-    revealGain = 3.0;
-  }
-
-  void setAggressiveGlow() {
-    crossSharp = 800.0;
-    lineHeight = 0.06;
-    specPower = 220.0;
-    revealGain = 7.0;
-  }
-}
-
-class ShaderControlPanel extends StatefulWidget {
-  final ShaderParameters parameters;
-  final VoidCallback? onChanged;
+class ShaderControlPanel extends ConsumerStatefulWidget {
   final bool isVisible;
 
   const ShaderControlPanel({
     super.key,
-    required this.parameters,
-    this.onChanged,
     this.isVisible = true,
   });
 
   @override
-  State<ShaderControlPanel> createState() => _ShaderControlPanelState();
+  ConsumerState<ShaderControlPanel> createState() => _ShaderControlPanelState();
 }
 
-class _ShaderControlPanelState extends State<ShaderControlPanel> {
+class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
   bool _isExpanded = true;
-
-  void _notifyChanged() {
-    widget.onChanged?.call();
-  }
 
   Widget _buildSlider({
     required String label,
@@ -258,276 +134,219 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
     );
   }
 
-  Widget _buildPresetButtons() {
-    return Wrap(
-      spacing: 8,
-      children: [
-        ElevatedButton(
-          onPressed: () {
-            widget.parameters.setSubtleOEM();
-            _notifyChanged();
-            setState(() {});
-          },
-          child: const Text('Subtle OEM', style: TextStyle(fontSize: 10)),
-        ),
-        ElevatedButton(
-          onPressed: () {
-            widget.parameters.setGlossyShowCar();
-            _notifyChanged();
-            setState(() {});
-          },
-          child: const Text('Glossy Show Car', style: TextStyle(fontSize: 10)),
-        ),
-        ElevatedButton(
-          onPressed: () {
-            widget.parameters.setMattePainted();
-            _notifyChanged();
-            setState(() {});
-          },
-          child: const Text('Matte Painted', style: TextStyle(fontSize: 10)),
-        ),
-        ElevatedButton(
-          onPressed: () {
-            widget.parameters.setAggressiveGlow();
-            _notifyChanged();
-            setState(() {});
-          },
-          child: const Text('Aggressive Glow', style: TextStyle(fontSize: 10)),
-        ),
-      ],
-    );
-  }
 
 
 
   Widget _buildFullControls() {
+    final parameters = ref.watch(shaderControlParameterProvider);
+    
     return Column(
       children: [
         const Text('Light Shape', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         _buildSlider(
           label: 'Cross Thickness',
-          value: widget.parameters.crossSharp,
+          value: parameters.crossSharp,
           min: 20,
           max: 1200,
           onChanged: (value) {
-            widget.parameters.crossSharp = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(crossSharp: value));
           },
         ),
         _buildSlider(
           label: 'Line Height',
-          value: widget.parameters.lineHeight,
+          value: parameters.lineHeight,
           min: 0.02,
           max: 0.50,
           onChanged: (value) {
-            widget.parameters.lineHeight = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(lineHeight: value));
           },
         ),
         _buildSlider(
           label: 'Along Falloff',
-          value: widget.parameters.alongFalloff,
+          value: parameters.alongFalloff,
           min: 0.0,
           max: 3.0,
           onChanged: (value) {
-            widget.parameters.alongFalloff = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(alongFalloff: value));
           },
         ),
         _buildSlider(
           label: 'Intensity Gain',
-          value: widget.parameters.intensityGain,
+          value: parameters.intensityGain,
           min: 0.01,
           max: 0.20,
           onChanged: (value) {
-            widget.parameters.intensityGain = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(intensityGain: value));
           },
         ),
         const SizedBox(height: 16),
         const Text('Material / Brush Grain', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         _buildSlider(
           label: 'Stretch',
-          value: widget.parameters.stretch,
+          value: parameters.stretch,
           min: 1,
           max: 400,
           onChanged: (value) {
-            widget.parameters.stretch = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(stretch: value));
           },
         ),
         _buildSlider(
           label: 'Wood Tiling',
-          value: widget.parameters.woodTiling,
+          value: parameters.woodTiling,
           min: 1,
           max: 10,
           onChanged: (value) {
-            widget.parameters.woodTiling = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(woodTiling: value));
           },
         ),
         _buildSlider(
           label: 'Brush Angle',
-          value: widget.parameters.brushAngle,
+          value: parameters.brushAngle,
           min: 0,
           max: 3.14159,
           onChanged: (value) {
-            widget.parameters.brushAngle = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(brushAngle: value));
           },
         ),
         _buildSlider(
           label: 'Grain Gamma',
-          value: widget.parameters.grainGamma,
+          value: parameters.grainGamma,
           min: 0.6,
           max: 2.0,
           onChanged: (value) {
-            widget.parameters.grainGamma = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(grainGamma: value));
           },
         ),
         _buildSlider(
           label: 'Slope Gain',
-          value: widget.parameters.slopeGain,
+          value: parameters.slopeGain,
           min: 0.0,
           max: 1.0,
           onChanged: (value) {
-            widget.parameters.slopeGain = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(slopeGain: value));
           },
         ),
         const SizedBox(height: 16),
         const Text('Overall Reflectance & Pop', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         _buildSlider(
           label: 'Steel Reflectance',
-          value: widget.parameters.reflectance,
+          value: parameters.reflectance,
           min: 0.02,
           max: 0.30,
           onChanged: (value) {
-            widget.parameters.reflectance = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(reflectance: value));
           },
         ),
         _buildSlider(
           label: 'Reveal Gain',
-          value: widget.parameters.revealGain,
+          value: parameters.revealGain,
           min: 0.0,
           max: 8.0,
           onChanged: (value) {
-            widget.parameters.revealGain = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(revealGain: value));
           },
         ),
         const SizedBox(height: 16),
         const Text('Specular', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         _buildSlider(
           label: 'Specular Gain',
-          value: widget.parameters.specGain,
+          value: parameters.specGain,
           min: 0.0,
           max: 3.0,
           onChanged: (value) {
-            widget.parameters.specGain = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(specGain: value));
           },
         ),
         _buildSlider(
           label: 'Specular Power',
-          value: widget.parameters.specPower,
+          value: parameters.specPower,
           min: 10,
           max: 300,
           onChanged: (value) {
-            widget.parameters.specPower = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(specPower: value));
           },
         ),
         const SizedBox(height: 16),
         const Text('Color Controls', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         _buildSlider(
           label: 'Tint Amount',
-          value: widget.parameters.colorTint,
+          value: parameters.colorTint,
           min: 0.0,
           max: 1.0,
           onChanged: (value) {
-            widget.parameters.colorTint = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(colorTint: value));
           },
         ),
         _buildColorSliders(
           label: 'Red (accel+)',
-          color: widget.parameters.colorPos,
+          color: parameters.colorPos,
           onChanged: (color) {
-            widget.parameters.colorPos = color;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(colorPos: color));
           },
         ),
         _buildColorSliders(
           label: 'Blue (accel-)',
-          color: widget.parameters.colorNeg,
+          color: parameters.colorNeg,
           onChanged: (color) {
-            widget.parameters.colorNeg = color;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(colorNeg: color));
           },
         ),
         const SizedBox(height: 16),
         const Text('Paint / Print (London Mask)', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
         _buildSlider(
           label: 'Print Gamma',
-          value: widget.parameters.printGamma,
+          value: parameters.printGamma,
           min: 0.8,
           max: 2.4,
           onChanged: (value) {
-            widget.parameters.printGamma = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(printGamma: value));
           },
         ),
         _buildSlider(
           label: 'Paint Reflect',
-          value: widget.parameters.paintReflect,
+          value: parameters.paintReflect,
           min: 0.0,
           max: 0.40,
           onChanged: (value) {
-            widget.parameters.paintReflect = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(paintReflect: value));
           },
         ),
         _buildSlider(
           label: 'Paint Spec Exp',
-          value: widget.parameters.paintSpecExp,
+          value: parameters.paintSpecExp,
           min: 1.0,
           max: 4.0,
           onChanged: (value) {
-            widget.parameters.paintSpecExp = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(paintSpecExp: value));
           },
         ),
         _buildSlider(
           label: 'Paint Lift',
-          value: widget.parameters.paintLift,
+          value: parameters.paintLift,
           min: 0.0,
           max: 0.10,
           onChanged: (value) {
-            widget.parameters.paintLift = value;
-            _notifyChanged();
-            setState(() {});
+            ref.read(shaderControlParameterProvider.notifier).updateParameters(
+                ref.read(shaderControlParameterProvider).copyWith(paintLift: value));
           },
         ),
       ],
@@ -587,18 +406,7 @@ class _ShaderControlPanelState extends State<ShaderControlPanel> {
               ),
             ),
             if (_isExpanded) ...[
-              // Presets
-              Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Column(
-                  children: [
-                    const Text('Presets', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 8),
-                    _buildPresetButtons(),
-                    const SizedBox(height: 16),
-                  ],
-                ),
-              ),
+
               // Controls
               Expanded(
                 child: SingleChildScrollView(

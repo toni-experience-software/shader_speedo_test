@@ -2,14 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shader_speedo_test/features/shader_controls/domain/providers/shader_control_notifier.dart';
 
-
 class ShaderControlPanel extends ConsumerStatefulWidget {
-  final bool isVisible;
-
-  const ShaderControlPanel({
-    super.key,
-    this.isVisible = true,
-  });
+  const ShaderControlPanel({super.key});
 
   @override
   ConsumerState<ShaderControlPanel> createState() => _ShaderControlPanelState();
@@ -73,7 +67,11 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
                 width: 120,
                 child: Text(
                   label,
-                  style: const TextStyle(fontSize: 12, color: Colors.white, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Colors.white,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               Container(
@@ -94,12 +92,14 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.0,
           max: 1.0,
           onChanged: (value) {
-            onChanged(Color.fromRGBO(
-              (value * 255).round(),
-              color.green,
-              color.blue,
-              1.0,
-            ));
+            onChanged(
+              Color.fromRGBO(
+                (value * 255).round(),
+                color.green,
+                color.blue,
+                1.0,
+              ),
+            );
           },
         ),
         _buildSlider(
@@ -108,12 +108,9 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.0,
           max: 1.0,
           onChanged: (value) {
-            onChanged(Color.fromRGBO(
-              color.red,
-              (value * 255).round(),
-              color.blue,
-              1.0,
-            ));
+            onChanged(
+              Color.fromRGBO(color.red, (value * 255).round(), color.blue, 1.0),
+            );
           },
         ),
         _buildSlider(
@@ -122,35 +119,42 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.0,
           max: 1.0,
           onChanged: (value) {
-            onChanged(Color.fromRGBO(
-              color.red,
-              color.green,
-              (value * 255).round(),
-              1.0,
-            ));
+            onChanged(
+              Color.fromRGBO(
+                color.red,
+                color.green,
+                (value * 255).round(),
+                1.0,
+              ),
+            );
           },
         ),
       ],
     );
   }
 
-
-
-
   Widget _buildFullControls() {
     final parameters = ref.watch(shaderControlParameterProvider);
-    
+
     return Column(
       children: [
-        const Text('Light Shape', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        const Text(
+          'Light Shape',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         _buildSlider(
           label: 'Cross Thickness',
           value: parameters.crossSharp,
           min: 20,
           max: 1200,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(crossSharp: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(crossSharp: value),
+                );
           },
         ),
         _buildSlider(
@@ -159,8 +163,13 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.02,
           max: 0.50,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(lineHeight: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(lineHeight: value),
+                );
           },
         ),
         _buildSlider(
@@ -169,8 +178,13 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.0,
           max: 3.0,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(alongFalloff: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(alongFalloff: value),
+                );
           },
         ),
         _buildSlider(
@@ -179,20 +193,33 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.01,
           max: 0.20,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(intensityGain: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(intensityGain: value),
+                );
           },
         ),
         const SizedBox(height: 16),
-        const Text('Material / Brush Grain', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        const Text(
+          'Material / Brush Grain',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         _buildSlider(
           label: 'Stretch',
           value: parameters.stretch,
           min: 1,
           max: 400,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(stretch: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(stretch: value),
+                );
           },
         ),
         _buildSlider(
@@ -201,8 +228,13 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 1,
           max: 10,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(woodTiling: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(woodTiling: value),
+                );
           },
         ),
         _buildSlider(
@@ -211,8 +243,13 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0,
           max: 3.14159,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(brushAngle: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(brushAngle: value),
+                );
           },
         ),
         _buildSlider(
@@ -221,8 +258,13 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.6,
           max: 2.0,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(grainGamma: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(grainGamma: value),
+                );
           },
         ),
         _buildSlider(
@@ -231,20 +273,33 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.0,
           max: 1.0,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(slopeGain: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(slopeGain: value),
+                );
           },
         ),
         const SizedBox(height: 16),
-        const Text('Overall Reflectance & Pop', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        const Text(
+          'Overall Reflectance & Pop',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         _buildSlider(
           label: 'Steel Reflectance',
           value: parameters.reflectance,
           min: 0.02,
           max: 0.30,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(reflectance: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(reflectance: value),
+                );
           },
         ),
         _buildSlider(
@@ -253,20 +308,33 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.0,
           max: 8.0,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(revealGain: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(revealGain: value),
+                );
           },
         ),
         const SizedBox(height: 16),
-        const Text('Specular', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        const Text(
+          'Specular',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         _buildSlider(
           label: 'Specular Gain',
           value: parameters.specGain,
           min: 0.0,
           max: 3.0,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(specGain: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(specGain: value),
+                );
           },
         ),
         _buildSlider(
@@ -275,48 +343,79 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 10,
           max: 300,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(specPower: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(specPower: value),
+                );
           },
         ),
         const SizedBox(height: 16),
-        const Text('Color Controls', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        const Text(
+          'Color Controls',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         _buildSlider(
           label: 'Tint Amount',
           value: parameters.colorTint,
           min: 0.0,
           max: 1.0,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(colorTint: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(colorTint: value),
+                );
           },
         ),
         _buildColorSliders(
           label: 'Red (accel+)',
           color: parameters.colorPos,
           onChanged: (color) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(colorPos: color));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(colorPos: color),
+                );
           },
         ),
         _buildColorSliders(
           label: 'Blue (accel-)',
           color: parameters.colorNeg,
           onChanged: (color) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(colorNeg: color));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(colorNeg: color),
+                );
           },
         ),
         const SizedBox(height: 16),
-        const Text('Paint / Print (London Mask)', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        const Text(
+          'Paint / Print (London Mask)',
+          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
         _buildSlider(
           label: 'Print Gamma',
           value: parameters.printGamma,
           min: 0.8,
           max: 2.4,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(printGamma: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(printGamma: value),
+                );
           },
         ),
         _buildSlider(
@@ -325,8 +424,13 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.0,
           max: 0.40,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(paintReflect: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(paintReflect: value),
+                );
           },
         ),
         _buildSlider(
@@ -335,8 +439,13 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 1.0,
           max: 4.0,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(paintSpecExp: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(paintSpecExp: value),
+                );
           },
         ),
         _buildSlider(
@@ -345,8 +454,13 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
           min: 0.0,
           max: 0.10,
           onChanged: (value) {
-            ref.read(shaderControlParameterProvider.notifier).updateParameters(
-                ref.read(shaderControlParameterProvider).copyWith(paintLift: value));
+            ref
+                .read(shaderControlParameterProvider.notifier)
+                .updateParameters(
+                  ref
+                      .read(shaderControlParameterProvider)
+                      .copyWith(paintLift: value),
+                );
           },
         ),
       ],
@@ -355,8 +469,6 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
 
   @override
   Widget build(BuildContext context) {
-    if (!widget.isVisible) return const SizedBox.shrink();
-
     return Positioned(
       top: 40,
       right: 10,
@@ -387,7 +499,10 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
                 children: [
                   const Text(
                     'Shader Controls',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   const Spacer(),
 
@@ -406,7 +521,6 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
               ),
             ),
             if (_isExpanded) ...[
-
               // Controls
               Expanded(
                 child: SingleChildScrollView(
@@ -421,4 +535,3 @@ class _ShaderControlPanelState extends ConsumerState<ShaderControlPanel> {
     );
   }
 }
-

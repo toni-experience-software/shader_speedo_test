@@ -6,17 +6,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:shader_speedo_test/features/shader_controls/domain/models/shader_parameters.dart';
-import 'shader_controls.dart';
+import 'package:shader_speedo_test/features/shader_controls/domain/providers/shader_control_notifier.dart';
+import 'package:shader_speedo_test/features/shader_controls/view/widgets/shader_controls.dart';
+import 'package:shader_speedo_test/features/config_management/view/widgets/config_management_panel.dart';
 
 void main() => runApp(ProviderScope(child: const MaterialApp(debugShowCheckedModeBanner: false, home: SpeedoDemo())));
 
-class SpeedoDemo extends StatefulWidget {
+class SpeedoDemo extends ConsumerStatefulWidget {
   const SpeedoDemo({super.key});
   @override
-  State<SpeedoDemo> createState() => _SpeedoDemoState();
+  ConsumerState<SpeedoDemo> createState() => _SpeedoDemoState();
 }
 
-class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateMixin {
+class _SpeedoDemoState extends ConsumerState<SpeedoDemo> with SingleTickerProviderStateMixin {
   late final Ticker _ticker;
 
   ui.FragmentProgram? _program;
@@ -31,9 +33,7 @@ class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateM
   double _prevVel = 0.0;
   double _accel = 0.0;
 
-  // Shader controls
-  final ShaderParameters _shaderParams = ShaderParameters();
-  bool _showControls = true;
+
 
   @override
   void initState() {
@@ -102,6 +102,8 @@ class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
+    final shaderParams = ref.watch(shaderControlParameterProvider);
+    
     return Scaffold(
       backgroundColor: Colors.black,
       body: Stack(
@@ -115,33 +117,15 @@ class _SpeedoDemoState extends State<SpeedoDemo> with SingleTickerProviderStateM
                 shader: _shader!,
                 angle: _angle,
                 accel: _vel * 100, // pass velocity instead of acceleration
-                parameters: _shaderParams,
+                parameters: shaderParams,
               ),
               size: Size.infinite,
             );
           }),
-          // Toggle button for controls
-          Positioned(
-            top: 40,
-            left: 10,
-            child: IconButton(
-              onPressed: () {
-                setState(() {
-                  _showControls = !_showControls;
-                });
-              },
-              icon: Icon(
-                _showControls ? Icons.visibility_off : Icons.visibility,
-                color: Colors.white,
-              ),
-            ),
-          ),
+          // Config management panel
+          const ConfigManagementPanel(),
           // Shader controls panel
-          ShaderControlPanel(
-
-            isVisible: _showControls,
-        
-          ),
+          const ShaderControlPanel(),
         ],
       ),
     );

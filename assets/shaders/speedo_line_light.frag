@@ -60,19 +60,16 @@ float lineLight(vec2 uv, vec2 pivot, vec2 dir, vec2 tip, float sideSign,
   float acrossTerm = exp(-crossSharp * h*h) * side;
   
   // Along-needle falloff: fade beyond the actual needle tip
-  // Calculate the actual needle tip position along the line
   vec2 tipVector = tip - pivot;
   float actualTipAlong = dot(t, tipVector);
   
   float alongTerm = 1.0;
   if (alongFalloff > 0.0) {
-    // Only fade beyond the actual needle tip
     if (along > actualTipAlong) {
       float beyondTip = along - actualTipAlong;
       float fadeDistance = 0.01; // fade over this distance in UV space (tiny!)
       alongTerm = smoothstep(fadeDistance, 0.0, beyondTip);
     }
-    // No falloff before the tip - keep full intensity along the needle
   }
   
   float L = acrossTerm * alongTerm;
@@ -91,6 +88,13 @@ void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   vec2 uv = fragCoord / uSize; // 0..1
 
+  // ----- Compute line light first and early-out -----
+  vec3 Ldir;
+  float L = lineLight(uv, uPivot, uDir, uTip, uSide,
+                      uLineHeight, uCrossSharp, uAlongFalloff, Ldir);
+  L *= clamp(uIntensity, 0.0, 1.0);
+  if (L <= 0.0) { fragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
+
   // ----- Grain from uWood (anisotropic mapping + repeat emulation) -----
   vec2 gb = vec2(cos(uBrushAngle), sin(uBrushAngle)); // along grain
   vec2 gp = vec2(-gb.y, gb.x);                        // across grain
@@ -100,30 +104,32 @@ void main() {
   vec2 wuv = vec2(dot(uv, gb) * alongScale, dot(uv, gp) * acrossScale);
   wuv = fract(wuv);
 
-  float w0 = luminance(texture(uWood, wuv).rgb);
-  float w1 = luminance(texture(uWood, fract(wuv + vec2( 0.02, 0.0))).rgb);
-  float w2 = luminance(texture(uWood, fract(wuv + vec2(-0.02, 0.0))).rgb);
-  float grain = pow((w0 + w1 + w2) / 3.0, uGrainGamma);
+  // Single sample (cheaper than 3; generally indistinguishable with gamma)
+  float grain = pow(luminance(texture(uWood, wuv).rgb), uGrainGamma);
 
   float slope = (grain * 2.0 - 1.0) * uSlopeGain;
-  vec3  N     = normalize(vec3(gb * slope, 1.0));
-  vec3  V     = vec3(0.0, 0.0, 1.0);
 
-  // ----- One-sided line light -----
-  vec3 Ldir;
-  float L = lineLight(uv, uPivot, uDir, uTip, uSide,
-                      uLineHeight, uCrossSharp, uAlongFalloff, Ldir);
-  L *= clamp(uIntensity, 0.0, 1.0);
+  // Fast normalize for N: gb is unit-length so |(gb*slope,1)|^2 = slope^2 + 1
+  float invLen = inversesqrt(1.0 + slope*slope);
+  vec3  N      = vec3(gb * (slope * invLen), invLen);
+  vec3  V      = vec3(0.0, 0.0, 1.0);
 
   // Specular (Blinn-Phong)
   vec3  H = normalize(Ldir + V);
   float spec = pow(max(dot(N, H), 0.0), uSpecPower) * uSpecGain;
 
-  // ----- London reflectance mask -----
-  float london = luminance(texture(uLondon, uv).rgb);
-  float mask   = pow(clamp(london, 0.0, 1.0), uPrintGamma); // 0 paint, 1 bare
-  float reflectMask = mix(uPaintReflect, 1.0, mask);
-  float specMask    = pow(reflectMask, uPaintSpecExp);
+  // ----- London reflectance mask (sample only if it can matter) -----
+  float mask = 1.0;
+  float reflectMask = 1.0;
+  float specMask = 1.0;
+
+  // If uPaintLift==0 and uPaintReflect==1, the mask cannot change output.
+  if ((uPaintLift != 0.0) || (uPaintReflect != 1.0)) {
+    float london = luminance(texture(uLondon, uv).rgb);
+    mask        = pow(london, uPrintGamma);          // 0 paint, 1 bare
+    reflectMask = mix(uPaintReflect, 1.0, mask);
+    specMask    = pow(reflectMask, uPaintSpecExp);
+  }
 
   vec3 lightColor = mix(uColorNeg, uColorPos, step(0.0, uSide));
   vec3 tint       = mix(vec3(1.0), lightColor, uColorTint);

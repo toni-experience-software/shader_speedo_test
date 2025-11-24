@@ -42,48 +42,41 @@ uniform sampler2D uWood;
 float luminance(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
 
 // ===== Noise helpers pulled from shader_without_textures.glsl =====
-float hash21(vec2 p) {
-  p = fract(p * vec2(123.34, 456.21));
-  p += dot(p, p + 45.32);
-  return fract(p.x * p.y);
+// tiny hash/noise for procedural wood
+float hash(vec2 p) {
+  return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
 }
 
 float noise(vec2 p) {
   vec2 i = floor(p);
   vec2 f = fract(p);
+  float a = hash(i);
+  float b = hash(i + vec2(1.0, 0.0));
+  float c = hash(i + vec2(0.0, 1.0));
+  float d = hash(i + vec2(1.0, 1.0));
   vec2 u = f * f * (3.0 - 2.0 * f);
-
-  float a = hash21(i);
-  float b = hash21(i + vec2(1.0, 0.0));
-  float c = hash21(i + vec2(0.0, 1.0));
-  float d = hash21(i + vec2(1.0, 1.0));
-
   return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
 }
 
-const mat2 kFbmRot = mat2(1.7, -1.2, 1.2, 1.7);
-
 float fbm(vec2 p) {
-  float v = 0.0;
-  float a = 0.5;
+  float value = 0.0;
+  float amplitude = 0.5;
   for (int i = 0; i < 5; ++i) {
-    v += noise(p) * a;
-    p = kFbmRot * p + vec2(0.73, 0.23);
-    a *= 0.5;
+    value += noise(p) * amplitude;
+    p = mat2(1.6, -1.2, 1.2, 1.6) * p + vec2(0.5, 0.8);
+    amplitude *= 0.5;
   }
-  return v;
+  return value;
 }
 
 float woodGrain(vec2 uv) {
-  vec2 domain = vec2(uv.x, uv.y * 0.25);
-  float warp = fbm(domain * 0.9) * 0.35;
+  vec2 domain = vec2(uv.x, uv.y * 0.3);
+  float warp = fbm(domain * 0.8) * 0.25;
   float rings = (domain.x + warp) * 6.2831853;
   float ringPattern = 0.5 + 0.5 * sin(rings);
-
-  float fiber = fbm(vec2(domain.x * 1.7, domain.y * 18.0));
-  float detail = fbm(domain * vec2(6.0, 2.0));
-
-  return clamp(mix(ringPattern, fiber, 0.35) + detail * 0.2, 0.0, 1.0);
+  float fibers = fbm(vec2(domain.x * 1.5, domain.y * 20.0));
+  float detail = fbm(domain * vec2(5.0, 2.0));
+  return clamp(mix(ringPattern, fibers, 0.4) + detail * 0.2, 0.0, 1.0);
 }
 
 float lineLight(vec2 uv, vec2 pivot, vec2 dir, vec2 tip, float sideSign,

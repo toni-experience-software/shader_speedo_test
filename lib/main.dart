@@ -73,7 +73,7 @@ class _SpeedoDemoState extends ConsumerState<SpeedoDemo>
 
   Future<void> _load() async {
     _program = await ui.FragmentProgram.fromAsset(
-      'assets/shaders/speedo_line_light.frag',
+      'assets/shaders/speedo_line_light_noise.frag',
     );
     _shader = _program!.fragmentShader();
 

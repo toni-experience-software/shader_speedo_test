@@ -33,6 +33,6 @@ flutter:
     - assets/
 
   shaders:
-    - assets/shaders/speedo_line_light.frag
+    - assets/shaders/speedo_line_light_noise.frag
 
 
